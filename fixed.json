@@ -20,7 +20,7 @@
         "operationId": "GetSelf",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -90,7 +90,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.users.me()"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.users.me()"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/get-self",
@@ -116,7 +116,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -186,7 +186,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.users.retrieve({\n  user_id: \u0022e79a0b74-3aba-4149-9f74-0bb5791a6ee6\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.users.retrieve({\n  user_id: \u0022e79a0b74-3aba-4149-9f74-0bb5791a6ee6\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/get-user",
@@ -218,7 +218,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -288,7 +288,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.users.list({\n  start_cursor: undefined,\n  page_size: 10\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.users.list({\n  start_cursor: undefined,\n  page_size: 10\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/get-users",
@@ -317,7 +317,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -413,7 +413,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.create({\n  parent: {\n    data_source_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022\n  },\n  properties: {\n    Name: {\n      title: [{ text: { content: \u0022New Page Title\u0022 } }]\n    }\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.pages.create({\n  parent: {\n    data_source_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022\n  },\n  properties: {\n    Name: {\n      title: [{ text: { content: \u0022New Page Title\u0022 } }]\n    }\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/post-page",
@@ -452,7 +452,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -522,7 +522,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.retrieve({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.pages.retrieve({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-a-page",
@@ -557,7 +557,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -637,7 +637,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.update({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022,\n  properties: {\n    Name: {\n      title: [{ text: { content: \u0022Updated Title\u0022 } }]\n    }\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.pages.update({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022,\n  properties: {\n    Name: {\n      title: [{ text: { content: \u0022Updated Title\u0022 } }]\n    }\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/patch-page",
@@ -663,7 +663,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -743,7 +743,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.move({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022,\n  parent: {\n    page_id: \u00223c357473-a281-49a4-88c0-10d2b245a589\u0022\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.pages.move({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022,\n  parent: {\n    page_id: \u00223c357473-a281-49a4-88c0-10d2b245a589\u0022\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/move-page",
@@ -792,7 +792,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -862,7 +862,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.properties.retrieve({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022,\n  property_id: \u0022aBcD\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.pages.properties.retrieve({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022,\n  property_id: \u0022aBcD\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-a-page-property",
@@ -903,7 +903,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -973,7 +973,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.retrieveMarkdown({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022\n})\n\nconsole.log(response.markdown)"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.pages.retrieveMarkdown({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022\n})\n\nconsole.log(response.markdown)"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-page-markdown",
@@ -997,7 +997,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -1093,7 +1093,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.pages.updateMarkdown({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022,\n  type: \u0022update_content\u0022,\n  update_content: {\n    content_updates: [\n      {\n        old_str: \u0022existing text to find\u0022,\n        new_str: \u0022replacement text\u0022\n      }\n    ]\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.pages.updateMarkdown({\n  page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022,\n  type: \u0022update_content\u0022,\n  update_content: {\n    content_updates: [\n      {\n        old_str: \u0022existing text to find\u0022,\n        new_str: \u0022replacement text\u0022\n      }\n    ]\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-page-markdown",
@@ -1124,7 +1124,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -1195,7 +1195,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.asyncTasks.retrieve({\n  task_id: \u0022task_abc123\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.asyncTasks.retrieve({\n  task_id: \u0022task_abc123\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-async-task"
@@ -1218,7 +1218,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -1288,7 +1288,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.retrieve({\n  block_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.blocks.retrieve({\n  block_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-a-block",
@@ -1312,7 +1312,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -1392,7 +1392,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.update({\n  block_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022,\n  paragraph: {\n    rich_text: [{ text: { content: \u0022Updated paragraph text\u0022 } }]\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.blocks.update({\n  block_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022,\n  paragraph: {\n    rich_text: [{ text: { content: \u0022Updated paragraph text\u0022 } }]\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-a-block",
@@ -1416,7 +1416,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -1486,7 +1486,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.delete({\n  block_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.blocks.delete({\n  block_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/delete-a-block",
@@ -1527,7 +1527,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -1597,7 +1597,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.children.list({\n  block_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022,\n  start_cursor: undefined,\n  page_size: 50\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.blocks.children.list({\n  block_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022,\n  start_cursor: undefined,\n  page_size: 50\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/get-block-children",
@@ -1621,7 +1621,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -1701,7 +1701,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.children.append({\n  block_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022,\n  children: [\n    {\n      type: \u0022paragraph\u0022,\n      paragraph: {\n        rich_text: [{ text: { content: \u0022Hello, world!\u0022 } }]\n      }\n    }\n  ]\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.blocks.children.append({\n  block_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022,\n  children: [\n    {\n      type: \u0022paragraph\u0022,\n      paragraph: {\n        rich_text: [{ text: { content: \u0022Hello, world!\u0022 } }]\n      }\n    }\n  ]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/patch-block-children",
@@ -1727,7 +1727,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -1797,7 +1797,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.dataSources.retrieve({\n  data_source_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.dataSources.retrieve({\n  data_source_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-a-data-source",
@@ -1821,7 +1821,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -1901,7 +1901,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.dataSources.update({\n  data_source_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022,\n  title: [{ text: { content: \u0022Updated Data Source Name\u0022 } }]\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.dataSources.update({\n  data_source_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022,\n  title: [{ text: { content: \u0022Updated Data Source Name\u0022 } }]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-a-data-source",
@@ -1934,11 +1934,11 @@
               "items": {
                 "type": "string"
               },
-              "description": "Property names or IDs to include in each page\u0027s \u0060properties\u0060 object. Other properties are left out. Repeat the parameter to pass more than one value, for example \u0060filter_properties=title\u0026filter_properties=Status\u0060. Pages that aren\u0027t in a data source always return only \u0060title\u0060."
+              "description": "Property names or IDs to include in each page\u0027s \u0060properties\u0060 object. Other properties are left out. Repeat the parameter to pass more than one value, for example \u0060filter_properties=title\u0026filter_properties=Status\u0060. Pages that aren\u0027t in a data source always return only \u0060title\u0060. From \u00602026-12-01\u0060, a request without \u0060filter_properties\u0060 returns only each page\u0027s title property."
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -2018,7 +2018,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.dataSources.query({\n  data_source_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022,\n  filter: {\n    property: \u0022Status\u0022,\n    select: { equals: \u0022Done\u0022 }\n  },\n  sorts: [\n    {\n      property: \u0022Created\u0022,\n      direction: \u0022descending\u0022\n    }\n  ]\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.dataSources.query({\n  data_source_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022,\n  filter_properties: [\u0022title\u0022, \u0022Status\u0022],\n  filter: {\n    property: \u0022Status\u0022,\n    select: { equals: \u0022Done\u0022 }\n  },\n  sorts: [\n    {\n      property: \u0022Created\u0022,\n      direction: \u0022descending\u0022\n    }\n  ]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/post-database-query",
@@ -2036,7 +2036,7 @@
         "operationId": "CreateADatabase",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -2116,7 +2116,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.dataSources.create({\n  parent: {\n    database_id: \u0022a1b2c3d4-e5f6-7890-abcd-ef1234567890\u0022\n  },\n  title: [{ text: { content: \u0022My Data Source\u0022 } }],\n  properties: {\n    Name: { title: {} },\n    Status: {\n      select: {\n        options: [\n          { name: \u0022To Do\u0022, color: \u0022red\u0022 },\n          { name: \u0022Done\u0022, color: \u0022green\u0022 }\n        ]\n      }\n    }\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.dataSources.create({\n  parent: {\n    database_id: \u0022a1b2c3d4-e5f6-7890-abcd-ef1234567890\u0022\n  },\n  title: [{ text: { content: \u0022My Data Source\u0022 } }],\n  properties: {\n    Name: { title: {} },\n    Status: {\n      select: {\n        options: [\n          { name: \u0022To Do\u0022, color: \u0022red\u0022 },\n          { name: \u0022Done\u0022, color: \u0022green\u0022 }\n        ]\n      }\n    }\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-a-database",
@@ -2168,7 +2168,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -2238,7 +2238,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.dataSources.listTemplates({\n  data_source_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.dataSources.listTemplates({\n  data_source_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/list-data-source-templates",
@@ -2264,7 +2264,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -2334,7 +2334,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.databases.retrieve({\n  database_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.databases.retrieve({\n  database_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-database",
@@ -2358,7 +2358,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -2438,7 +2438,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.databases.update({\n  database_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022,\n  title: [{ text: { content: \u0022Updated Database Title\u0022 } }]\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.databases.update({\n  database_id: \u0022d9824bdc-8445-4327-be8b-5b47500af6ce\u0022,\n  title: [{ text: { content: \u0022Updated Database Title\u0022 } }]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-database",
@@ -2456,7 +2456,7 @@
         "operationId": "CreateDatabase",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -2536,7 +2536,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.databases.create({\n  parent: {\n    type: \u0022page_id\u0022,\n    page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022\n  },\n  title: [{ text: { content: \u0022My Database\u0022 } }]\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.databases.create({\n  parent: {\n    type: \u0022page_id\u0022,\n    page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022\n  },\n  title: [{ text: { content: \u0022My Database\u0022 } }]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-database",
@@ -2561,11 +2561,11 @@
               "items": {
                 "type": "string"
               },
-              "description": "Property names or IDs to include in each page\u0027s \u0060properties\u0060 object. Other properties are left out. Repeat the parameter to pass more than one value, for example \u0060filter_properties=title\u0026filter_properties=Status\u0060. Pages that aren\u0027t in a data source always return only \u0060title\u0060. Search skips names or IDs that don\u0027t exist on a page."
+              "description": "Property names or IDs to include in each page\u0027s \u0060properties\u0060 object. Other properties are left out. Repeat the parameter to pass more than one value, for example \u0060filter_properties=title\u0026filter_properties=Status\u0060. Pages that aren\u0027t in a data source always return only \u0060title\u0060. From \u00602026-12-01\u0060, a request without \u0060filter_properties\u0060 returns only each page\u0027s title property. Search skips names or IDs that don\u0027t exist on a page."
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -2645,7 +2645,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.search({\n  query: \u0022meeting notes\u0022,\n  filter: {\n    property: \u0022object\u0022,\n    value: \u0022page\u0022\n  },\n  sort: {\n    direction: \u0022descending\u0022,\n    timestamp: \u0022last_edited_time\u0022\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.search({\n  query: \u0022meeting notes\u0022,\n  filter: {\n    property: \u0022object\u0022,\n    value: \u0022page\u0022\n  },\n  sort: {\n    direction: \u0022descending\u0022,\n    timestamp: \u0022last_edited_time\u0022\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/post-search",
@@ -2663,7 +2663,7 @@
         "operationId": "CreateAComment",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -2744,7 +2744,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.comments.create({\n  parent: { page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022 },\n  rich_text: [{ text: { content: \u0022This is a comment\u0022 } }]\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.comments.create({\n  parent: { page_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022 },\n  rich_text: [{ text: { content: \u0022This is a comment\u0022 } }]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-a-comment",
@@ -2786,7 +2786,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -2857,7 +2857,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.comments.list({\n  block_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022,\n  start_cursor: undefined,\n  page_size: 50\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.comments.list({\n  block_id: \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022,\n  start_cursor: undefined,\n  page_size: 50\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/list-comments",
@@ -2883,7 +2883,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -2953,7 +2953,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.comments.retrieve({\n  comment_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.comments.retrieve({\n  comment_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-comment",
@@ -2977,7 +2977,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -3057,7 +3057,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.comments.update({\n  comment_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022,\n  rich_text: [{ text: { content: \u0022Updated comment text\u0022 } }]\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.comments.update({\n  comment_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022,\n  rich_text: [{ text: { content: \u0022Updated comment text\u0022 } }]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-a-comment"
@@ -3078,7 +3078,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -3148,7 +3148,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.comments.delete({\n  comment_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.comments.delete({\n  comment_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/delete-a-comment"
@@ -3163,7 +3163,7 @@
         "operationId": "CreateFile",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -3243,7 +3243,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.fileUploads.create({\n  mode: \u0022single_part\u0022,\n  filename: \u0022document.pdf\u0022,\n  content_type: \u0022application/pdf\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.fileUploads.create({\n  mode: \u0022single_part\u0022,\n  filename: \u0022document.pdf\u0022,\n  content_type: \u0022application/pdf\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-file",
@@ -3285,7 +3285,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -3355,7 +3355,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.fileUploads.list({\n  start_cursor: undefined,\n  page_size: 50\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.fileUploads.list({\n  start_cursor: undefined,\n  page_size: 50\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/list-file-uploads",
@@ -3381,7 +3381,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -3461,7 +3461,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nimport { readFile } from \u0022fs/promises\u0022\nimport { basename } from \u0022path\u0022\n\nconst filePath = \u0022./document.pdf\u0022\n\nconst response = await notion.fileUploads.send({\n  file_upload_id: \u0022a02fc1d3-db8b-45c5-a222-27595b15aea7\u0022,\n  file: {\n    filename: basename(filePath),\n    data: new Blob([await readFile(filePath)], {\n      type: \u0022application/pdf\u0022\n    })\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nimport { readFile } from \u0022fs/promises\u0022\nimport { basename } from \u0022path\u0022\n\nconst filePath = \u0022./document.pdf\u0022\n\nconst response = await notion.fileUploads.send({\n  file_upload_id: \u0022a02fc1d3-db8b-45c5-a222-27595b15aea7\u0022,\n  file: {\n    filename: basename(filePath),\n    data: new Blob([await readFile(filePath)], {\n      type: \u0022application/pdf\u0022\n    })\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/upload-file",
@@ -3488,7 +3488,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -3558,7 +3558,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.fileUploads.complete({\n  file_upload_id: \u0022a02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.fileUploads.complete({\n  file_upload_id: \u0022a02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/complete-file-upload",
@@ -3585,7 +3585,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -3655,7 +3655,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.fileUploads.retrieve({\n  file_upload_id: \u0022a02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.fileUploads.retrieve({\n  file_upload_id: \u0022a02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-file-upload",
@@ -3700,7 +3700,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -3770,7 +3770,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\nimport { collectPaginatedAPI } from \u0022@notionhq/client\u0022\n\nconst notion = new Client()\n\n// Single page\nconst response = await notion.customEmojis.list()\n\n// All pages with pagination helper\nconst allEmojis = await collectPaginatedAPI(\n  notion.customEmojis.list,\n  {}\n)"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\nimport { collectPaginatedAPI } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\n// Single page\nconst response = await notion.customEmojis.list()\n\n// All pages with pagination helper\nconst allEmojis = await collectPaginatedAPI(\n  notion.customEmojis.list,\n  {}\n)"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/list-custom-emojis"
@@ -3817,7 +3817,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -3887,7 +3887,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.list({\n  database_id: \u0022248104cd-477e-80fd-b757-e945d38000bd\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.views.list({\n  database_id: \u0022248104cd-477e-80fd-b757-e945d38000bd\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/list-views"
@@ -3900,7 +3900,7 @@
         "operationId": "CreateView",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -3980,7 +3980,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.create({\n  database_id: \u0022248104cd-477e-80fd-b757-e945d38000bd\u0022,\n  data_source_id: \u0022248104cd-477e-80af-bc30-000bd28de8f9\u0022,\n  name: \u0022High priority items\u0022,\n  type: \u0022table\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.views.create({\n  database_id: \u0022248104cd-477e-80fd-b757-e945d38000bd\u0022,\n  data_source_id: \u0022248104cd-477e-80af-bc30-000bd28de8f9\u0022,\n  name: \u0022High priority items\u0022,\n  type: \u0022table\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-view"
@@ -4003,7 +4003,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -4073,7 +4073,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.retrieve({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.views.retrieve({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/retrieve-a-view"
@@ -4094,7 +4094,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -4174,7 +4174,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.update({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022,\n  name: \u0022Updated view name\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.views.update({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022,\n  name: \u0022Updated view name\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-a-view"
@@ -4195,7 +4195,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -4265,7 +4265,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.delete({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.views.delete({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/delete-view"
@@ -4288,7 +4288,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -4368,7 +4368,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.queries.create({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.views.queries.create({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-view-query"
@@ -4417,7 +4417,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -4487,7 +4487,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.queries.results({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022,\n  query_id: \u0022b4e2c3d5-6789-4abc-def0-1234567890cd\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.views.queries.results({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022,\n  query_id: \u0022b4e2c3d5-6789-4abc-def0-1234567890cd\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/get-view-query-results"
@@ -4516,7 +4516,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -4586,7 +4586,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.views.queries.delete({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022,\n  query_id: \u0022b4e2c3d5-6789-4abc-def0-1234567890cd\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.views.queries.delete({\n  view_id: \u0022a3f1b2c4-5678-4def-abcd-1234567890ab\u0022,\n  query_id: \u0022b4e2c3d5-6789-4abc-def0-1234567890cd\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/delete-view-query"
@@ -4601,7 +4601,7 @@
         "operationId": "CreateMeetingNote",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -4681,7 +4681,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.meetingNotes.create({\n  source: {\n    type: \u0022file_upload\u0022,\n    file_upload_id: \u0022a02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n  },\n  parent: {\n    type: \u0022page_id\u0022,\n    page_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n  },\n  title: \u0022Weekly sync\u0022,\n  language: \u0022en\u0022,\n  options: {\n    kickoff_summary: true\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.blocks.meetingNotes.create({\n  source: {\n    type: \u0022file_upload\u0022,\n    file_upload_id: \u0022a02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n  },\n  parent: {\n    type: \u0022page_id\u0022,\n    page_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n  },\n  title: \u0022Weekly sync\u0022,\n  language: \u0022en\u0022,\n  options: {\n    kickoff_summary: true\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-meeting-note"
@@ -4696,7 +4696,7 @@
         "operationId": "QueryMeetingNotes",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -4776,7 +4776,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.blocks.meetingNotes.query({\n  filter: {\n    operator: \u0022and\u0022,\n    filters: [\n      {\n        property: \u0022title\u0022,\n        filter: {\n          operator: \u0022string_contains\u0022,\n          value: {\n            type: \u0022exact\u0022,\n            value: \u0022Weekly sync\u0022\n          }\n        }\n      },\n      {\n        property: \u0022attendees\u0022,\n        filter: {\n          operator: \u0022is_not_empty\u0022\n        }\n      }\n    ]\n  },\n  sort: [\n    {\n      property: \u0022created_time\u0022,\n      direction: \u0022descending\u0022\n    }\n  ],\n  limit: 10\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.blocks.meetingNotes.query({\n  filter: {\n    operator: \u0022and\u0022,\n    filters: [\n      {\n        property: \u0022title\u0022,\n        filter: {\n          operator: \u0022string_contains\u0022,\n          value: {\n            type: \u0022exact\u0022,\n            value: \u0022Weekly sync\u0022\n          }\n        }\n      },\n      {\n        property: \u0022attendees\u0022,\n        filter: {\n          operator: \u0022is_not_empty\u0022\n        }\n      }\n    ]\n  },\n  sort: [\n    {\n      property: \u0022created_time\u0022,\n      direction: \u0022descending\u0022\n    }\n  ],\n  limit: 10\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/query-meeting-notes"
@@ -4791,7 +4791,7 @@
         "operationId": "CreateMeetingNotePage",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -4871,7 +4871,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.request({\n  method: \u0022post\u0022,\n  path: \u0022meeting_notes\u0022,\n  body: {\n    parent: {\n      type: \u0022data_source_id\u0022,\n      data_source_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n    },\n    title: \u0022Weekly sync\u0022,\n    markdown: \u0022## Agenda\\n- Roadmap review\u0022\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.request({\n  method: \u0022post\u0022,\n  path: \u0022meeting_notes\u0022,\n  body: {\n    parent: {\n      type: \u0022data_source_id\u0022,\n      data_source_id: \u0022c02fc1d3-db8b-45c5-a222-27595b15aea7\u0022\n    },\n    title: \u0022Weekly sync\u0022,\n    markdown: \u0022## Agenda\\n- Roadmap review\u0022\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-meeting-note-page"
@@ -4894,7 +4894,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -4974,7 +4974,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst meetingNoteId = \u0022d7b3c8f4-9e6e-4c1a-b5b8-2c0f4a0c5b8e\u0022\nconst response = await notion.request({\n  method: \u0022patch\u0022,\n  path: \u0022meeting_notes/\u0022 \u002B encodeURIComponent(meetingNoteId),\n  body: {\n    calendar_event: {\n      calendar: {\n        account_id: \u0022a1b2c3d4-5678-9abc-def0-1234567890ab\u0022,\n        calendar_id: \u0022team@example.com\u0022\n      },\n      event_id: \u00225e2f8c1a9b3d4e6f\u0022\n    }\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst meetingNoteId = \u0022d7b3c8f4-9e6e-4c1a-b5b8-2c0f4a0c5b8e\u0022\nconst response = await notion.request({\n  method: \u0022patch\u0022,\n  path: \u0022meeting_notes/\u0022 \u002B encodeURIComponent(meetingNoteId),\n  body: {\n    calendar_event: {\n      calendar: {\n        account_id: \u0022a1b2c3d4-5678-9abc-def0-1234567890ab\u0022,\n        calendar_id: \u0022team@example.com\u0022\n      },\n      event_id: \u00225e2f8c1a9b3d4e6f\u0022\n    }\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/update-meeting-note-page"
@@ -4989,7 +4989,7 @@
         "operationId": "QueryAgents",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -5070,7 +5070,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.query({\n  filter: { property: \u0022agent_type\u0022, string: { equals: \u0022custom_agent\u0022 } },\n  sorts: [{ property: \u0022created_time\u0022, direction: \u0022descending\u0022 }],\n  page_size: 10\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.agents.query({\n  filter: { property: \u0022agent_type\u0022, string: { equals: \u0022custom_agent\u0022 } },\n  sorts: [{ property: \u0022created_time\u0022, direction: \u0022descending\u0022 }],\n  page_size: 10\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/query-agents"
@@ -5103,7 +5103,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -5174,7 +5174,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.retrieve({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.agents.retrieve({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/retrieve-agent"
@@ -5197,7 +5197,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -5268,7 +5268,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.delete({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.agents.delete({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/delete-agent"
@@ -5291,7 +5291,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -5371,7 +5371,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst agentId = \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022\nconst response = await notion.request({\n  method: \u0022patch\u0022,\n  path: \u0022agents/\u0022 \u002B encodeURIComponent(agentId),\n  body: { name: \u0022Weekly report writer\u0022, status: \u0022disabled\u0022 }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst agentId = \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022\nconst response = await notion.request({\n  method: \u0022patch\u0022,\n  path: \u0022agents/\u0022 \u002B encodeURIComponent(agentId),\n  body: { name: \u0022Weekly report writer\u0022, status: \u0022disabled\u0022 }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/update-agent"
@@ -5414,7 +5414,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -5485,7 +5485,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.retrieveInsights({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.agents.retrieveInsights({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/retrieve-agent-insights"
@@ -5510,7 +5510,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -5591,7 +5591,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.updateStatus({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022,\n  status: \u0022disabled\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.agents.updateStatus({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022,\n  status: \u0022disabled\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/update-agent-status"
@@ -5616,7 +5616,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -5696,7 +5696,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.updateCreditLimit({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022,\n  credit_limit: 500\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.agents.updateCreditLimit({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022,\n  credit_limit: 500\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/update-agent-credit-limit"
@@ -5711,7 +5711,7 @@
         "operationId": "AgentBatch",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -5792,7 +5792,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.agents.batch({\n  operations: [\n    {\n      action: \u0022update_status\u0022,\n      agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022,\n      fields: { status: \u0022disabled\u0022 }\n    }\n  ]\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.agents.batch({\n  operations: [\n    {\n      action: \u0022update_status\u0022,\n      agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022,\n      fields: { status: \u0022disabled\u0022 }\n    }\n  ]\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/batch-manage-agent"
@@ -5828,7 +5828,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -5899,7 +5899,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-03-11\u0022\n})\n\nconst response = await notion.request({\n  method: \u0022get\u0022,\n  path: \u0022ai/plugins\u0022,\n  query: { page_size: 100 }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.request({\n  method: \u0022get\u0022,\n  path: \u0022ai/plugins\u0022,\n  query: { page_size: 100 }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/agent-skills/list-skills-plugins",
@@ -5931,7 +5931,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -6002,7 +6002,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-03-11\u0022\n})\n\nconst pluginId = \u0022b2d0a1f4-9c3e-4c07-9a1d-5f6e7c8b9a01\u0022\nconst response = await notion.request({\n  method: \u0022get\u0022,\n  path: \u0022ai/plugins/\u0022 \u002B encodeURIComponent(pluginId)\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst pluginId = \u0022b2d0a1f4-9c3e-4c07-9a1d-5f6e7c8b9a01\u0022\nconst response = await notion.request({\n  method: \u0022get\u0022,\n  path: \u0022ai/plugins/\u0022 \u002B encodeURIComponent(pluginId)\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/agent-skills/get-plugin-directory",
@@ -6028,7 +6028,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -6099,7 +6099,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-03-11\u0022\n})\n\nconst skillId = \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022\nconst response = await notion.request({\n  method: \u0022get\u0022,\n  path: \u0022ai/skills/\u0022 \u002B encodeURIComponent(skillId)\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst skillId = \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022\nconst response = await notion.request({\n  method: \u0022get\u0022,\n  path: \u0022ai/skills/\u0022 \u002B encodeURIComponent(skillId)\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/agent-skills/get-skill-directory",
@@ -6117,7 +6117,7 @@
         "operationId": "UpdateSession",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -6198,7 +6198,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\n// Start a session by omitting session_id\nconst session = await notion.sessions.update({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022,\n  message: \u0022What can you help me with?\u0022\n})\n\n// Continue it by passing the session_id back\nconst followUp = await notion.sessions.update({\n  session_id: session.id,\n  message: \u0022Summarize that as bullet points.\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\n// Start a session by omitting session_id\nconst session = await notion.sessions.update({\n  agent_id: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022,\n  message: \u0022What can you help me with?\u0022\n})\n\n// Continue it by passing the session_id back\nconst followUp = await notion.sessions.update({\n  session_id: session.id,\n  message: \u0022Summarize that as bullet points.\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/update-session"
@@ -6221,7 +6221,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -6292,7 +6292,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.sessions.retrieve({\n  session_id: \u00222a1c7c06-781b-4987-9986-5c8dd3028014\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.sessions.retrieve({\n  session_id: \u00222a1c7c06-781b-4987-9986-5c8dd3028014\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/retrieve-session"
@@ -6307,7 +6307,7 @@
         "operationId": "QuerySessions",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -6388,7 +6388,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.sessions.query({\n  filter: { property: \u0022agent_id\u0022, string: { equals: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022 } },\n  sorts: [{ property: \u0022updated_at\u0022, direction: \u0022descending\u0022 }],\n  page_size: 10\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.sessions.query({\n  filter: { property: \u0022agent_id\u0022, string: { equals: \u00221f0c7c06-781b-4987-9986-5c8dd3028013\u0022 } },\n  sorts: [{ property: \u0022updated_at\u0022, direction: \u0022descending\u0022 }],\n  page_size: 10\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/query-sessions"
@@ -6411,7 +6411,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -6492,7 +6492,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.sessions.queryEvents({\n  session_id: \u00222a1c7c06-781b-4987-9986-5c8dd3028014\u0022,\n  filter: { property: \u0022type\u0022, event_type: { equals: \u0022agent.message\u0022 } }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.sessions.queryEvents({\n  session_id: \u00222a1c7c06-781b-4987-9986-5c8dd3028014\u0022,\n  filter: { property: \u0022type\u0022, event_type: { equals: \u0022agent.message\u0022 } }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/query-session-events"
@@ -6515,7 +6515,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -6596,7 +6596,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ auth: process.env.NOTION_API_KEY })\n\nconst response = await notion.sessions.cancel({\n  session_id: \u00222a1c7c06-781b-4987-9986-5c8dd3028014\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst response = await notion.sessions.cancel({\n  session_id: \u00222a1c7c06-781b-4987-9986-5c8dd3028014\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/notion-agent-apis/cancel-session"
@@ -6611,7 +6611,7 @@
         "operationId": "CreateAToken",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -6662,7 +6662,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client()\n\nconst response = await notion.oauth.token({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  grant_type: \u0022authorization_code\u0022,\n  code: \u0022abc123-authorization-code\u0022,\n  redirect_uri: \u0022https://example.com/callback\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ notionVersion: \u00222026-12-01\u0022 })\n\nconst response = await notion.oauth.token({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  grant_type: \u0022authorization_code\u0022,\n  code: \u0022abc123-authorization-code\u0022,\n  redirect_uri: \u0022https://example.com/callback\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-a-token",
@@ -6680,7 +6680,7 @@
         "operationId": "RevokeToken",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -6731,7 +6731,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client()\n\nconst response = await notion.oauth.revoke({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  token: \u0022access_token_to_revoke\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ notionVersion: \u00222026-12-01\u0022 })\n\nconst response = await notion.oauth.revoke({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  token: \u0022access_token_to_revoke\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/revoke-token",
@@ -6749,7 +6749,7 @@
         "operationId": "IntrospectToken",
         "parameters": [
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -6800,7 +6800,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client()\n\nconst response = await notion.oauth.introspect({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  token: \u0022access_token_to_introspect\u0022\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({ notionVersion: \u00222026-12-01\u0022 })\n\nconst response = await notion.oauth.introspect({\n  client_id: process.env.OAUTH_CLIENT_ID,\n  client_secret: process.env.OAUTH_CLIENT_SECRET,\n  token: \u0022access_token_to_introspect\u0022\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/introspect-token",
@@ -6826,7 +6826,7 @@
             }
           },
           {
-            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
             "$ref": "#/components/parameters/notionVersion"
           }
         ],
@@ -6906,7 +6906,7 @@
           {
             "lang": "javascript",
             "label": "TypeScript SDK",
-            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-03-11\u0022\n})\n\nimport { readFile } from \u0022fs/promises\u0022\n\nconst skillId = \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022\nconst response = await notion.request({\n  method: \u0022post\u0022,\n  path: \u0022ai/skills/\u0022 \u002B encodeURIComponent(skillId) \u002B \u0022/upload\u0022,\n  formDataParams: {\n    file: {\n      filename: \u0022skill.tar.gz\u0022,\n      data: new Blob([await readFile(\u0022./skill.tar.gz\u0022)], {\n        type: \u0022application/gzip\u0022\n      })\n    }\n  }\n})"
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nimport { readFile } from \u0022fs/promises\u0022\n\nconst skillId = \u0022b55c9c91-384d-452b-81db-d1ef79372b75\u0022\nconst response = await notion.request({\n  method: \u0022post\u0022,\n  path: \u0022ai/skills/\u0022 \u002B encodeURIComponent(skillId) \u002B \u0022/upload\u0022,\n  formDataParams: {\n    file: {\n      filename: \u0022skill.tar.gz\u0022,\n      data: new Blob([await readFile(\u0022./skill.tar.gz\u0022)], {\n        type: \u0022application/gzip\u0022\n      })\n    }\n  }\n})"
           }
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/agent-skills/upload-skill",
@@ -13641,7 +13641,7 @@
           },
           "markdown": {
             "type": "string",
-            "description": "The page content as Markdown, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on current Notion-Versions)."
+            "description": "The page content as Markdown, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on \u00602026-03-11\u0060 and older)."
           },
           "truncated": {
             "type": "boolean",
@@ -27908,7 +27908,7 @@
           },
           "markdown": {
             "type": "string",
-            "description": "Page content as Markdown, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on current Notion-Versions). Mutually exclusive with content/children."
+            "description": "Page content as Markdown, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on \u00602026-03-11\u0060 and older). Mutually exclusive with content/children."
           },
           "allow_async": {
             "type": "boolean",
@@ -38679,7 +38679,7 @@
               "## New Section\n\nInserted content here."
             ],
             "type": "string",
-            "description": "The Markdown content to insert into the page, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on current Notion-Versions)."
+            "description": "The Markdown content to insert into the page, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on \u00602026-03-11\u0060 and older)."
           },
           "after": {
             "type": "string",
@@ -38704,7 +38704,7 @@
               "## Updated Section\n\nNew content replaces the old."
             ],
             "type": "string",
-            "description": "The new Markdown content to replace the matched range, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on current Notion-Versions)."
+            "description": "The new Markdown content to replace the matched range, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on \u00602026-03-11\u0060 and older)."
           },
           "content_range": {
             "type": "string",
@@ -38749,7 +38749,7 @@
               "# Updated Page\n\nCompletely new page content."
             ],
             "type": "string",
-            "description": "The new Markdown content to replace the entire page content, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on current Notion-Versions)."
+            "description": "The new Markdown content to replace the entire page content, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on \u00602026-03-11\u0060 and older)."
           },
           "allow_deleting_content": {
             "type": "boolean",
@@ -43286,7 +43286,8 @@
         "enum": [
           "2022-06-28",
           "2025-09-03",
-          "2026-03-11"
+          "2026-03-11",
+          "2026-12-01"
         ],
         "type": "string",
         "description": "The Notion API version that was used to render this webhook event\u0027s shape.",
@@ -43305,6 +43306,10 @@
             {
               "value": "2026-03-11",
               "name": "Value20260311"
+            },
+            {
+              "value": "2026-12-01",
+              "name": "Value20261201"
             }
           ]
         }
@@ -47732,6 +47737,28 @@
           ]
         }
       },
+      "FormulaNumberSubGroupByResponseGroupBy": {
+        "enum": [
+          "unique",
+          "range"
+        ],
+        "type": "string",
+        "description": "How numbers are grouped. \u0022unique\u0022 puts each value in its own group. \u0022range\u0022 puts values in buckets set by range_start, range_end, and range_size.",
+        "x-ms-enum": {
+          "name": "FormulaNumberSubGroupByResponseGroupBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "unique",
+              "name": "Unique"
+            },
+            {
+              "value": "range",
+              "name": "Range"
+            }
+          ]
+        }
+      },
       "FormulaPropertyConfigurationRequestType": {
         "enum": [
           "formula"
@@ -49093,6 +49120,28 @@
             {
               "value": "number",
               "name": "Number"
+            }
+          ]
+        }
+      },
+      "NumberGroupByConfigResponseGroupBy": {
+        "enum": [
+          "unique",
+          "range"
+        ],
+        "type": "string",
+        "description": "How numbers are grouped. \u0022unique\u0022 puts each value in its own group. \u0022range\u0022 puts values in buckets set by range_start, range_end, and range_size.",
+        "x-ms-enum": {
+          "name": "NumberGroupByConfigResponseGroupBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "unique",
+              "name": "Unique"
+            },
+            {
+              "value": "range",
+              "name": "Range"
             }
           ]
         }
@@ -60784,7 +60833,7 @@
           "v2"
         ],
         "type": "string",
-        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on current Notion-Versions. The next Notion-Version rejects \u0060v1\u0060 with a \u0060400\u0060 \u0060validation_error\u0060.",
+        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on \u00602026-03-11\u0060 and older. On \u00602026-12-01\u0060, \u0060v2\u0060 is the default and \u0060v1\u0060 returns a \u0060400\u0060 \u0060validation_error\u0060.",
         "x-ms-enum": {
           "name": "PostPageRequestMarkdownVersion",
           "modelAsString": false,
@@ -60823,7 +60872,7 @@
           "v2"
         ],
         "type": "string",
-        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on current Notion-Versions. The next Notion-Version rejects \u0060v1\u0060 with a \u0060400\u0060 \u0060validation_error\u0060.",
+        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on \u00602026-03-11\u0060 and older. On \u00602026-12-01\u0060, \u0060v2\u0060 is the default and \u0060v1\u0060 returns a \u0060400\u0060 \u0060validation_error\u0060.",
         "x-ms-enum": {
           "name": "UpdatePageMarkdownRequestMarkdownVersion",
           "modelAsString": false,
@@ -60963,7 +61012,7 @@
           "v2"
         ],
         "type": "string",
-        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on current Notion-Versions. The next Notion-Version rejects \u0060v1\u0060 with a \u0060400\u0060 \u0060validation_error\u0060.",
+        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on \u00602026-03-11\u0060 and older. On \u00602026-12-01\u0060, \u0060v2\u0060 is the default and \u0060v1\u0060 returns a \u0060400\u0060 \u0060validation_error\u0060.",
         "x-ms-enum": {
           "name": "CreateACommentRequestMarkdownVersion",
           "modelAsString": false,
@@ -61021,7 +61070,7 @@
           "v2"
         ],
         "type": "string",
-        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on current Notion-Versions. The next Notion-Version rejects \u0060v1\u0060 with a \u0060400\u0060 \u0060validation_error\u0060.",
+        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on \u00602026-03-11\u0060 and older. On \u00602026-12-01\u0060, \u0060v2\u0060 is the default and \u0060v1\u0060 returns a \u0060400\u0060 \u0060validation_error\u0060.",
         "x-ms-enum": {
           "name": "UpdateACommentRequestMarkdownVersion",
           "modelAsString": false,
@@ -61305,7 +61354,7 @@
           "v2"
         ],
         "type": "string",
-        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on current Notion-Versions. The next Notion-Version rejects \u0060v1\u0060 with a \u0060400\u0060 \u0060validation_error\u0060.",
+        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on \u00602026-03-11\u0060 and older. On \u00602026-12-01\u0060, \u0060v2\u0060 is the default and \u0060v1\u0060 returns a \u0060400\u0060 \u0060validation_error\u0060.",
         "x-ms-enum": {
           "name": "CreateMeetingNotePageRequestMarkdownVersion",
           "modelAsString": false,
@@ -73560,18 +73609,23 @@
           ]
         }
       },
-      "Value20260311NotionVersion": {
+      "NotionVersion": {
         "enum": [
-          "2026-03-11"
+          "2026-03-11",
+          "2026-12-01"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "Value20260311NotionVersion",
+          "name": "NotionVersion",
           "modelAsString": false,
           "values": [
             {
               "value": "2026-03-11",
               "name": "Value20260311"
+            },
+            {
+              "value": "2026-12-01",
+              "name": "Value20261201"
             }
           ]
         }
@@ -73582,7 +73636,7 @@
           "v2"
         ],
         "type": "string",
-        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on current Notion-Versions. The next Notion-Version rejects \u0060v1\u0060 with a \u0060400\u0060 \u0060validation_error\u0060.",
+        "description": "The Markdown syntax to use. \u0060v2\u0060 is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. \u0060v1\u0060 is enhanced markdown. It\u0027s deprecated. It\u0027s the default on \u00602026-03-11\u0060 and older. On \u00602026-12-01\u0060, \u0060v2\u0060 is the default and \u0060v1\u0060 returns a \u0060400\u0060 \u0060validation_error\u0060.",
         "x-ms-enum": {
           "name": "RetrievePageMarkdownMarkdownVersionParameter",
           "modelAsString": false,
@@ -78452,18 +78506,21 @@
               "sort": {
                 "$ref": "#/components/schemas/GroupSortResponse"
               },
+              "group_by": {
+                "$ref": "#/components/schemas/FormulaNumberSubGroupByResponseGroupBy"
+              },
               "range_start": {
-                "type": "integer",
+                "type": "number",
                 "description": "Start of the range for number grouping buckets."
               },
               "range_end": {
-                "type": "integer",
+                "type": "number",
                 "description": "End of the range for number grouping buckets."
               },
               "range_size": {
-                "minimum": 1,
-                "type": "integer",
-                "description": "Size of each bucket in number grouping."
+                "exclusiveMinimum": 0,
+                "type": "number",
+                "description": "Size of each bucket in number grouping. Always greater than 0."
               }
             },
             "additionalProperties": false
@@ -78722,17 +78779,17 @@
                 "description": "Whether to hide groups that have no items."
               },
               "range_start": {
-                "type": "integer",
+                "type": "number",
                 "description": "Start of the range for number grouping buckets."
               },
               "range_end": {
-                "type": "integer",
+                "type": "number",
                 "description": "End of the range for number grouping buckets."
               },
               "range_size": {
-                "minimum": 1,
-                "type": "integer",
-                "description": "Size of each bucket in number grouping."
+                "exclusiveMinimum": 0,
+                "type": "number",
+                "description": "Size of each bucket in number grouping. Must be greater than 0."
               }
             }
           }
@@ -79062,18 +79119,21 @@
                 "type": "boolean",
                 "description": "Whether to hide groups that have no items."
               },
+              "group_by": {
+                "$ref": "#/components/schemas/NumberGroupByConfigResponseGroupBy"
+              },
               "range_start": {
-                "type": "integer",
+                "type": "number",
                 "description": "Start of the range for number grouping buckets."
               },
               "range_end": {
-                "type": "integer",
+                "type": "number",
                 "description": "End of the range for number grouping buckets."
               },
               "range_size": {
-                "minimum": 1,
-                "type": "integer",
-                "description": "Size of each bucket in number grouping."
+                "exclusiveMinimum": 0,
+                "type": "number",
+                "description": "Size of each bucket in number grouping. Always greater than 0."
               }
             },
             "additionalProperties": false
@@ -81920,17 +81980,17 @@
                 "$ref": "#/components/schemas/GroupSortRequest"
               },
               "range_start": {
-                "type": "integer",
+                "type": "number",
                 "description": "Start of the range for number grouping buckets."
               },
               "range_end": {
-                "type": "integer",
+                "type": "number",
                 "description": "End of the range for number grouping buckets."
               },
               "range_size": {
-                "minimum": 1,
-                "type": "integer",
-                "description": "Size of each bucket in number grouping."
+                "exclusiveMinimum": 0,
+                "type": "number",
+                "description": "Size of each bucket in number grouping. Must be greater than 0."
               }
             }
           }
@@ -89754,7 +89814,7 @@
               },
               "markdown": {
                 "type": "string",
-                "description": "The page content as Markdown, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on current Notion-Versions)."
+                "description": "The page content as Markdown, in the syntax set by \u0060markdown_version\u0060: Notion-flavored Markdown (\u0060v2\u0060, recommended) or enhanced markdown (\u0060v1\u0060, deprecated, the default on \u00602026-03-11\u0060 and older)."
               },
               "truncated": {
                 "type": "boolean",
@@ -89986,10 +90046,10 @@
       "notionVersion": {
         "name": "Notion-Version",
         "in": "header",
-        "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-03-11\u0060.",
+        "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
         "required": true,
         "schema": {
-          "$ref": "#/components/schemas/Value20260311NotionVersion"
+          "$ref": "#/components/schemas/NotionVersion"
         }
       }
     },
@@ -93136,17 +93196,17 @@
           "$ref": "#/components/schemas/GroupSortRequest"
         },
         "range_start": {
-          "type": "integer",
+          "type": "number",
           "description": "Start of the range for number grouping buckets."
         },
         "range_end": {
-          "type": "integer",
+          "type": "number",
           "description": "End of the range for number grouping buckets."
         },
         "range_size": {
-          "minimum": 1,
-          "type": "integer",
-          "description": "Size of each bucket in number grouping."
+          "exclusiveMinimum": 0,
+          "type": "number",
+          "description": "Size of each bucket in number grouping. Must be greater than 0."
         }
       }
     },
@@ -93163,18 +93223,21 @@
         "sort": {
           "$ref": "#/components/schemas/GroupSortResponse"
         },
+        "group_by": {
+          "$ref": "#/components/schemas/FormulaNumberSubGroupByResponseGroupBy"
+        },
         "range_start": {
-          "type": "integer",
+          "type": "number",
           "description": "Start of the range for number grouping buckets."
         },
         "range_end": {
-          "type": "integer",
+          "type": "number",
           "description": "End of the range for number grouping buckets."
         },
         "range_size": {
-          "minimum": 1,
-          "type": "integer",
-          "description": "Size of each bucket in number grouping."
+          "exclusiveMinimum": 0,
+          "type": "number",
+          "description": "Size of each bucket in number grouping. Always greater than 0."
         }
       },
       "additionalProperties": false
@@ -94121,17 +94184,17 @@
           "description": "Whether to hide groups that have no items."
         },
         "range_start": {
-          "type": "integer",
+          "type": "number",
           "description": "Start of the range for number grouping buckets."
         },
         "range_end": {
-          "type": "integer",
+          "type": "number",
           "description": "End of the range for number grouping buckets."
         },
         "range_size": {
-          "minimum": 1,
-          "type": "integer",
-          "description": "Size of each bucket in number grouping."
+          "exclusiveMinimum": 0,
+          "type": "number",
+          "description": "Size of each bucket in number grouping. Must be greater than 0."
         }
       }
     },
@@ -94161,18 +94224,21 @@
           "type": "boolean",
           "description": "Whether to hide groups that have no items."
         },
+        "group_by": {
+          "$ref": "#/components/schemas/NumberGroupByConfigResponseGroupBy"
+        },
         "range_start": {
-          "type": "integer",
+          "type": "number",
           "description": "Start of the range for number grouping buckets."
         },
         "range_end": {
-          "type": "integer",
+          "type": "number",
           "description": "End of the range for number grouping buckets."
         },
         "range_size": {
-          "minimum": 1,
-          "type": "integer",
-          "description": "Size of each bucket in number grouping."
+          "exclusiveMinimum": 0,
+          "type": "number",
+          "description": "Size of each bucket in number grouping. Always greater than 0."
         }
       },
       "additionalProperties": false

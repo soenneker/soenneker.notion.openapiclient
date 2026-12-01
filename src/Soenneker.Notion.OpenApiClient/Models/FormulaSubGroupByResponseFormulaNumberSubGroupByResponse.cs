@@ -18,6 +18,8 @@ namespace Soenneker.Notion.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("group_by") is null) { _explicitNullValueGroupBy = default!; _explicitNullProperties?.Remove("group_by"); }
+            else if (parseNode.GetChildNode("group_by") is { } nullNodeGroupBy && nullNodeGroupBy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GroupBy = null;
             if (parseNode.GetChildNode("range_end") is null) { _explicitNullValueRangeEnd = default!; _explicitNullProperties?.Remove("range_end"); }
             else if (parseNode.GetChildNode("range_end") is { } nullNodeRangeEnd && nullNodeRangeEnd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RangeEnd = null;
             if (parseNode.GetChildNode("range_size") is null) { _explicitNullValueRangeSize = default!; _explicitNullProperties?.Remove("range_size"); }
@@ -28,15 +30,18 @@ namespace Soenneker.Notion.OpenApiClient.Models
             else if (parseNode.GetChildNode("sort") is { } nullNodeSort && nullNodeSort.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sort = null;
         }
 
+        /// <summary>How numbers are grouped. &quot;unique&quot; puts each value in its own group. &quot;range&quot; puts values in buckets set by range_start, range_end, and range_size.</summary>
+        public global::Soenneker.Notion.OpenApiClient.Models.FormulaNumberSubGroupByResponseGroupBy? GroupBy { get => _explicitNullValueGroupBy; set { _explicitNullValueGroupBy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("group_by"); else _explicitNullProperties?.Remove("group_by"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.FormulaNumberSubGroupByResponseGroupBy? _explicitNullValueGroupBy = default!;
         /// <summary>End of the range for number grouping buckets.</summary>
-        public int? RangeEnd { get => _explicitNullValueRangeEnd; set { _explicitNullValueRangeEnd = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_end"); else _explicitNullProperties?.Remove("range_end"); } }
-        private int? _explicitNullValueRangeEnd = default!;
-        /// <summary>Size of each bucket in number grouping.</summary>
-        public int? RangeSize { get => _explicitNullValueRangeSize; set { _explicitNullValueRangeSize = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_size"); else _explicitNullProperties?.Remove("range_size"); } }
-        private int? _explicitNullValueRangeSize = default!;
+        public double? RangeEnd { get => _explicitNullValueRangeEnd; set { _explicitNullValueRangeEnd = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_end"); else _explicitNullProperties?.Remove("range_end"); } }
+        private double? _explicitNullValueRangeEnd = default!;
+        /// <summary>Size of each bucket in number grouping. Always greater than 0.</summary>
+        public double? RangeSize { get => _explicitNullValueRangeSize; set { _explicitNullValueRangeSize = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_size"); else _explicitNullProperties?.Remove("range_size"); } }
+        private double? _explicitNullValueRangeSize = default!;
         /// <summary>Start of the range for number grouping buckets.</summary>
-        public int? RangeStart { get => _explicitNullValueRangeStart; set { _explicitNullValueRangeStart = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_start"); else _explicitNullProperties?.Remove("range_start"); } }
-        private int? _explicitNullValueRangeStart = default!;
+        public double? RangeStart { get => _explicitNullValueRangeStart; set { _explicitNullValueRangeStart = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_start"); else _explicitNullProperties?.Remove("range_start"); } }
+        private double? _explicitNullValueRangeStart = default!;
         /// <summary>The sort property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -65,9 +70,10 @@ namespace Soenneker.Notion.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "range_end", n => { RangeEnd = n.GetIntValue(); } },
-                { "range_size", n => { RangeSize = n.GetIntValue(); } },
-                { "range_start", n => { RangeStart = n.GetIntValue(); } },
+                { "group_by", n => { GroupBy = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.FormulaNumberSubGroupByResponseGroupBy>(); } },
+                { "range_end", n => { RangeEnd = n.GetDoubleValue(); } },
+                { "range_size", n => { RangeSize = n.GetDoubleValue(); } },
+                { "range_start", n => { RangeStart = n.GetDoubleValue(); } },
                 { "sort", n => { Sort = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.GroupSortResponse>(global::Soenneker.Notion.OpenApiClient.Models.GroupSortResponse.CreateFromDiscriminatorValue); } },
             };
         }
@@ -79,9 +85,10 @@ namespace Soenneker.Notion.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteIntValue("range_end", RangeEnd);
-            writer.WriteIntValue("range_size", RangeSize);
-            writer.WriteIntValue("range_start", RangeStart);
+            writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.FormulaNumberSubGroupByResponseGroupBy>("group_by", GroupBy);
+            writer.WriteDoubleValue("range_end", RangeEnd);
+            writer.WriteDoubleValue("range_size", RangeSize);
+            writer.WriteDoubleValue("range_start", RangeStart);
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.GroupSortResponse>("sort", Sort);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

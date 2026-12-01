@@ -19,5 +19,9 @@ namespace Soenneker.Notion.OpenApiClient.Models
         #pragma warning disable CS1591
         Value20260311,
         #pragma warning restore CS1591
+        [EnumMember(Value = "2026-12-01")]
+        #pragma warning disable CS1591
+        Value20261201,
+        #pragma warning restore CS1591
     }
 }

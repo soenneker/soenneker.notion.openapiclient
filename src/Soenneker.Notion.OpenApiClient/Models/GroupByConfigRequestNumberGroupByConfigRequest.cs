@@ -46,14 +46,14 @@ namespace Soenneker.Notion.OpenApiClient.Models
         private string _explicitNullValuePropertyId = default!;
 #endif
         /// <summary>End of the range for number grouping buckets.</summary>
-        public int? RangeEnd { get => _explicitNullValueRangeEnd; set { _explicitNullValueRangeEnd = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_end"); else _explicitNullProperties?.Remove("range_end"); } }
-        private int? _explicitNullValueRangeEnd = default!;
-        /// <summary>Size of each bucket in number grouping.</summary>
-        public int? RangeSize { get => _explicitNullValueRangeSize; set { _explicitNullValueRangeSize = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_size"); else _explicitNullProperties?.Remove("range_size"); } }
-        private int? _explicitNullValueRangeSize = default!;
+        public double? RangeEnd { get => _explicitNullValueRangeEnd; set { _explicitNullValueRangeEnd = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_end"); else _explicitNullProperties?.Remove("range_end"); } }
+        private double? _explicitNullValueRangeEnd = default!;
+        /// <summary>Size of each bucket in number grouping. Must be greater than 0.</summary>
+        public double? RangeSize { get => _explicitNullValueRangeSize; set { _explicitNullValueRangeSize = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_size"); else _explicitNullProperties?.Remove("range_size"); } }
+        private double? _explicitNullValueRangeSize = default!;
         /// <summary>Start of the range for number grouping buckets.</summary>
-        public int? RangeStart { get => _explicitNullValueRangeStart; set { _explicitNullValueRangeStart = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_start"); else _explicitNullProperties?.Remove("range_start"); } }
-        private int? _explicitNullValueRangeStart = default!;
+        public double? RangeStart { get => _explicitNullValueRangeStart; set { _explicitNullValueRangeStart = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("range_start"); else _explicitNullProperties?.Remove("range_start"); } }
+        private double? _explicitNullValueRangeStart = default!;
         /// <summary>The sort property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,9 +84,9 @@ namespace Soenneker.Notion.OpenApiClient.Models
             {
                 { "hide_empty_groups", n => { HideEmptyGroups = n.GetBoolValue(); } },
                 { "property_id", n => { PropertyId = n.GetStringValue(); } },
-                { "range_end", n => { RangeEnd = n.GetIntValue(); } },
-                { "range_size", n => { RangeSize = n.GetIntValue(); } },
-                { "range_start", n => { RangeStart = n.GetIntValue(); } },
+                { "range_end", n => { RangeEnd = n.GetDoubleValue(); } },
+                { "range_size", n => { RangeSize = n.GetDoubleValue(); } },
+                { "range_start", n => { RangeStart = n.GetDoubleValue(); } },
                 { "sort", n => { Sort = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.GroupSortRequest>(global::Soenneker.Notion.OpenApiClient.Models.GroupSortRequest.CreateFromDiscriminatorValue); } },
             };
         }
@@ -100,9 +100,9 @@ namespace Soenneker.Notion.OpenApiClient.Models
             base.Serialize(writer);
             writer.WriteBoolValue("hide_empty_groups", HideEmptyGroups);
             writer.WriteStringValue("property_id", PropertyId);
-            writer.WriteIntValue("range_end", RangeEnd);
-            writer.WriteIntValue("range_size", RangeSize);
-            writer.WriteIntValue("range_start", RangeStart);
+            writer.WriteDoubleValue("range_end", RangeEnd);
+            writer.WriteDoubleValue("range_size", RangeSize);
+            writer.WriteDoubleValue("range_start", RangeStart);
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.GroupSortRequest>("sort", Sort);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
