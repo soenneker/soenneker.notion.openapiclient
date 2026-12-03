@@ -5359,9 +5359,20 @@
 					"table_width": {
 						"type": "integer",
 						"minimum": 1
+					},
+					"merged_cells": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/tableMergedCellResponse"
+						}
 					}
 				},
-				"required": ["has_column_header", "has_row_header", "table_width"]
+				"required": [
+					"has_column_header",
+					"has_row_header",
+					"table_width",
+					"merged_cells"
+				]
 			},
 			"contentWithTableRowRequest": {
 				"type": "object",
@@ -18556,6 +18567,28 @@
 					"in_trash"
 				]
 			},
+			"tableMergedCellResponse": {
+				"type": "object",
+				"properties": {
+					"row_index": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"column_index": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"row_span": {
+						"type": "integer",
+						"minimum": 1
+					},
+					"column_span": {
+						"type": "integer",
+						"minimum": 1
+					}
+				},
+				"required": ["row_index", "column_index", "row_span", "column_span"]
+			},
 			"tableOfContentsBlockObjectResponse": {
 				"title": "Table Of Contents",
 				"type": "object",
@@ -22608,6 +22641,11 @@
 											}
 										],
 										"description": "The new parent of the page."
+									},
+									"missing_properties": {
+										"type": "string",
+										"enum": ["add", "omit"],
+										"description": "Applies to moves into a data source. `add` (default) adds supported properties with values when you can edit the destination schema. `omit` skips adding properties, as does `add` without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don't copy unique IDs or verification values to a different property."
 									}
 								},
 								"required": ["parent"]
@@ -43272,7 +43310,8 @@
 				],
 				"x-notion-docs-ref": "https://developers.notion.com/reference/create-a-token",
 				"x-notion-docs-guides": [
-					"https://developers.notion.com/guides/authorization/overview"
+					"https://developers.notion.com/guides/authorization/overview",
+					"https://developers.notion.com/guides/connections-and-tokens/rotate-internal-connection-tokens"
 				],
 				"parameters": [
 					{
@@ -43327,6 +43366,40 @@
 											}
 										},
 										"required": ["grant_type", "refresh_token"]
+									},
+									{
+										"title": "Token exchange",
+										"type": "object",
+										"properties": {
+											"grant_type": {
+												"type": "string",
+												"const": "urn:ietf:params:oauth:grant-type:token-exchange"
+											},
+											"subject_token": {
+												"type": "string"
+											},
+											"subject_token_type": {
+												"type": "string",
+												"const": "urn:ietf:params:oauth:token-type:access_token"
+											},
+											"client_assertion_type": {
+												"type": "string",
+												"const": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
+											},
+											"client_assertion": {
+												"type": "string"
+											},
+											"client_id": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"grant_type",
+											"subject_token",
+											"subject_token_type",
+											"client_assertion_type",
+											"client_assertion"
+										]
 									}
 								]
 							}
@@ -43339,133 +43412,266 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"title": "Authorization code or refresh token",
-									"type": "object",
-									"properties": {
-										"access_token": {
-											"type": "string"
-										},
-										"token_type": {
-											"type": "string",
-											"const": "bearer"
-										},
-										"refresh_token": {
-											"type": ["string", "null"]
-										},
-										"bot_id": {
-											"type": "string",
-											"format": "uuid"
-										},
-										"workspace_icon": {
-											"type": ["string", "null"]
-										},
-										"workspace_name": {
-											"type": ["string", "null"]
-										},
-										"workspace_id": {
-											"type": "string",
-											"format": "uuid"
-										},
-										"owner": {
-											"anyOf": [
-												{
-													"title": "User",
-													"type": "object",
-													"properties": {
-														"type": {
-															"type": "string",
-															"const": "user"
-														},
-														"user": {
-															"anyOf": [
-																{
-																	"title": "Person",
-																	"type": "object",
-																	"properties": {
-																		"type": {
-																			"type": "string",
-																			"const": "person"
-																		},
-																		"person": {
+									"anyOf": [
+										{
+											"title": "Authorization code or refresh token",
+											"type": "object",
+											"properties": {
+												"access_token": {
+													"type": "string"
+												},
+												"token_type": {
+													"type": "string",
+													"const": "bearer"
+												},
+												"refresh_token": {
+													"type": ["string", "null"]
+												},
+												"bot_id": {
+													"type": "string",
+													"format": "uuid"
+												},
+												"workspace_icon": {
+													"type": ["string", "null"]
+												},
+												"workspace_name": {
+													"type": ["string", "null"]
+												},
+												"workspace_id": {
+													"type": "string",
+													"format": "uuid"
+												},
+												"owner": {
+													"anyOf": [
+														{
+															"title": "User",
+															"type": "object",
+															"properties": {
+																"type": {
+																	"type": "string",
+																	"const": "user"
+																},
+																"user": {
+																	"anyOf": [
+																		{
+																			"title": "Person",
 																			"type": "object",
 																			"properties": {
-																				"email": {
-																					"type": "string"
+																				"type": {
+																					"type": "string",
+																					"const": "person"
 																				},
-																				"email_verified": {
-																					"type": "boolean"
+																				"person": {
+																					"type": "object",
+																					"properties": {
+																						"email": {
+																							"type": "string"
+																						},
+																						"email_verified": {
+																							"type": "boolean"
+																						}
+																					},
+																					"additionalProperties": false,
+																					"required": ["email"]
+																				},
+																				"name": {
+																					"type": ["string", "null"]
+																				},
+																				"avatar_url": {
+																					"type": ["string", "null"]
+																				},
+																				"id": {
+																					"$ref": "#/components/schemas/idRequest"
+																				},
+																				"object": {
+																					"type": "string",
+																					"const": "user"
 																				}
 																			},
-																			"additionalProperties": false,
-																			"required": ["email"]
+																			"required": [
+																				"type",
+																				"person",
+																				"name",
+																				"avatar_url",
+																				"id",
+																				"object"
+																			]
 																		},
-																		"name": {
-																			"type": ["string", "null"]
-																		},
-																		"avatar_url": {
-																			"type": ["string", "null"]
-																		},
-																		"id": {
-																			"$ref": "#/components/schemas/idRequest"
-																		},
-																		"object": {
-																			"type": "string",
-																			"const": "user"
+																		{
+																			"$ref": "#/components/schemas/partialUserObjectResponse"
 																		}
-																	},
-																	"required": [
-																		"type",
-																		"person",
-																		"name",
-																		"avatar_url",
-																		"id",
-																		"object"
 																	]
-																},
-																{
-																	"$ref": "#/components/schemas/partialUserObjectResponse"
 																}
-															]
-														}
-													},
-													"required": ["type", "user"]
-												},
-												{
-													"title": "Workspace",
-													"type": "object",
-													"properties": {
-														"type": {
-															"type": "string",
-															"const": "workspace"
+															},
+															"required": ["type", "user"]
 														},
-														"workspace": {
-															"type": "boolean",
-															"const": true
+														{
+															"title": "Workspace",
+															"type": "object",
+															"properties": {
+																"type": {
+																	"type": "string",
+																	"const": "workspace"
+																},
+																"workspace": {
+																	"type": "boolean",
+																	"const": true
+																}
+															},
+															"required": ["type", "workspace"]
 														}
-													},
-													"required": ["type", "workspace"]
+													]
+												},
+												"duplicated_template_id": {
+													"type": ["string", "null"],
+													"format": "uuid"
 												}
+											},
+											"required": [
+												"access_token",
+												"token_type",
+												"refresh_token",
+												"bot_id",
+												"workspace_icon",
+												"workspace_name",
+												"workspace_id",
+												"owner",
+												"duplicated_template_id"
 											]
 										},
-										"duplicated_template_id": {
-											"type": ["string", "null"],
-											"format": "uuid"
-										},
-										"request_id": {
-											"type": "string",
-											"format": "uuid"
+										{
+											"title": "Token exchange",
+											"type": "object",
+											"properties": {
+												"access_token": {
+													"type": "string"
+												},
+												"token_type": {
+													"type": "string",
+													"const": "bearer"
+												},
+												"issued_token_type": {
+													"type": "string",
+													"const": "urn:ietf:params:oauth:token-type:access_token"
+												},
+												"bot_id": {
+													"type": "string",
+													"format": "uuid"
+												},
+												"workspace_icon": {
+													"type": ["string", "null"]
+												},
+												"workspace_name": {
+													"type": ["string", "null"]
+												},
+												"workspace_id": {
+													"type": "string",
+													"format": "uuid"
+												},
+												"owner": {
+													"anyOf": [
+														{
+															"title": "User",
+															"type": "object",
+															"properties": {
+																"type": {
+																	"type": "string",
+																	"const": "user"
+																},
+																"user": {
+																	"anyOf": [
+																		{
+																			"title": "Person",
+																			"type": "object",
+																			"properties": {
+																				"type": {
+																					"type": "string",
+																					"const": "person"
+																				},
+																				"person": {
+																					"type": "object",
+																					"properties": {
+																						"email": {
+																							"type": "string"
+																						},
+																						"email_verified": {
+																							"type": "boolean"
+																						}
+																					},
+																					"additionalProperties": false,
+																					"required": ["email"]
+																				},
+																				"name": {
+																					"type": ["string", "null"]
+																				},
+																				"avatar_url": {
+																					"type": ["string", "null"]
+																				},
+																				"id": {
+																					"$ref": "#/components/schemas/idRequest"
+																				},
+																				"object": {
+																					"type": "string",
+																					"const": "user"
+																				}
+																			},
+																			"required": [
+																				"type",
+																				"person",
+																				"name",
+																				"avatar_url",
+																				"id",
+																				"object"
+																			]
+																		},
+																		{
+																			"$ref": "#/components/schemas/partialUserObjectResponse"
+																		}
+																	]
+																}
+															},
+															"required": ["type", "user"]
+														},
+														{
+															"title": "Workspace",
+															"type": "object",
+															"properties": {
+																"type": {
+																	"type": "string",
+																	"const": "workspace"
+																},
+																"workspace": {
+																	"type": "boolean",
+																	"const": true
+																}
+															},
+															"required": ["type", "workspace"]
+														}
+													]
+												},
+												"duplicated_template_id": {
+													"type": ["string", "null"],
+													"format": "uuid"
+												},
+												"refresh_token": {
+													"type": ["string", "null"]
+												},
+												"expires_in": {
+													"type": "integer"
+												}
+											},
+											"required": [
+												"access_token",
+												"token_type",
+												"issued_token_type",
+												"bot_id",
+												"workspace_icon",
+												"workspace_name",
+												"workspace_id",
+												"owner",
+												"duplicated_template_id"
+											]
 										}
-									},
-									"required": [
-										"access_token",
-										"token_type",
-										"refresh_token",
-										"bot_id",
-										"workspace_icon",
-										"workspace_name",
-										"workspace_id",
-										"owner",
-										"duplicated_template_id"
 									]
 								}
 							}

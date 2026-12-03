@@ -9,7 +9,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class AuthorizationCodeOrRefreshToken : IAdditionalDataHolder, IParsable
+    public partial class CreateAToken200ResponseAuthorizationCodeOrRefreshToken : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -27,8 +27,6 @@ namespace Soenneker.Notion.OpenApiClient.Models
             else if (parseNode.GetChildNode("owner") is { } nullNodeOwner && nullNodeOwner.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Owner = null;
             if (parseNode.GetChildNode("refresh_token") is null) { _explicitNullValueRefreshToken = default!; _explicitNullProperties?.Remove("refresh_token"); }
             else if (parseNode.GetChildNode("refresh_token") is { } nullNodeRefreshToken && nullNodeRefreshToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RefreshToken = null;
-            if (parseNode.GetChildNode("request_id") is null) { _explicitNullValueRequestId = default!; _explicitNullProperties?.Remove("request_id"); }
-            else if (parseNode.GetChildNode("request_id") is { } nullNodeRequestId && nullNodeRequestId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequestId = null;
             if (parseNode.GetChildNode("token_type") is null) { _explicitNullValueTokenType = default!; _explicitNullProperties?.Remove("token_type"); }
             else if (parseNode.GetChildNode("token_type") is { } nullNodeTokenType && nullNodeTokenType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TokenType = null;
             if (parseNode.GetChildNode("workspace_icon") is null) { _explicitNullValueWorkspaceIcon = default!; _explicitNullProperties?.Remove("workspace_icon"); }
@@ -60,12 +58,12 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <summary>The owner property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Notion.OpenApiClient.Models.AuthorizationCodeOrRefreshTokenOwner? Owner { get => _explicitNullValueOwner; set { _explicitNullValueOwner = value; AdditionalData?.Remove("owner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("owner"); else _explicitNullProperties?.Remove("owner"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.AuthorizationCodeOrRefreshTokenOwner? _explicitNullValueOwner = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwner? Owner { get => _explicitNullValueOwner; set { _explicitNullValueOwner = value; AdditionalData?.Remove("owner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("owner"); else _explicitNullProperties?.Remove("owner"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwner? _explicitNullValueOwner = default!;
 #nullable restore
 #else
-        public global::Soenneker.Notion.OpenApiClient.Models.AuthorizationCodeOrRefreshTokenOwner Owner { get => _explicitNullValueOwner; set { _explicitNullValueOwner = value; AdditionalData?.Remove("owner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("owner"); else _explicitNullProperties?.Remove("owner"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.AuthorizationCodeOrRefreshTokenOwner _explicitNullValueOwner = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwner Owner { get => _explicitNullValueOwner; set { _explicitNullValueOwner = value; AdditionalData?.Remove("owner"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("owner"); else _explicitNullProperties?.Remove("owner"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwner _explicitNullValueOwner = default!;
 #endif
         /// <summary>The refresh_token property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -77,9 +75,6 @@ namespace Soenneker.Notion.OpenApiClient.Models
         public string RefreshToken { get => _explicitNullValueRefreshToken; set { _explicitNullValueRefreshToken = value; AdditionalData?.Remove("refresh_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refresh_token"); else _explicitNullProperties?.Remove("refresh_token"); } }
         private string _explicitNullValueRefreshToken = default!;
 #endif
-        /// <summary>The request_id property</summary>
-        public Guid? RequestId { get => _explicitNullValueRequestId; set { _explicitNullValueRequestId = value; AdditionalData?.Remove("request_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("request_id"); else _explicitNullProperties?.Remove("request_id"); } }
-        private Guid? _explicitNullValueRequestId = default!;
         /// <summary>The token_type property</summary>
         public global::Soenneker.Notion.OpenApiClient.Models.BearerTokenType? TokenType { get => _explicitNullValueTokenType; set { _explicitNullValueTokenType = value; AdditionalData?.Remove("token_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("token_type"); else _explicitNullProperties?.Remove("token_type"); } }
         private global::Soenneker.Notion.OpenApiClient.Models.BearerTokenType? _explicitNullValueTokenType = default!;
@@ -107,21 +102,21 @@ namespace Soenneker.Notion.OpenApiClient.Models
         private string _explicitNullValueWorkspaceName = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Notion.OpenApiClient.Models.AuthorizationCodeOrRefreshToken"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200ResponseAuthorizationCodeOrRefreshToken"/> and sets the default values.
         /// </summary>
-        public AuthorizationCodeOrRefreshToken()
+        public CreateAToken200ResponseAuthorizationCodeOrRefreshToken()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Notion.OpenApiClient.Models.AuthorizationCodeOrRefreshToken"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200ResponseAuthorizationCodeOrRefreshToken"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Notion.OpenApiClient.Models.AuthorizationCodeOrRefreshToken CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200ResponseAuthorizationCodeOrRefreshToken CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.AuthorizationCodeOrRefreshToken(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200ResponseAuthorizationCodeOrRefreshToken(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -129,14 +124,13 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "access_token", n => { AccessToken = n.GetStringValue(); } },
                 { "bot_id", n => { BotId = n.GetGuidValue(); } },
                 { "duplicated_template_id", n => { DuplicatedTemplateId = n.GetGuidValue(); } },
-                { "owner", n => { Owner = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.AuthorizationCodeOrRefreshTokenOwner>(global::Soenneker.Notion.OpenApiClient.Models.AuthorizationCodeOrRefreshTokenOwner.CreateFromDiscriminatorValue); } },
+                { "owner", n => { Owner = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwner>(global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwner.CreateFromDiscriminatorValue); } },
                 { "refresh_token", n => { RefreshToken = n.GetStringValue(); } },
-                { "request_id", n => { RequestId = n.GetGuidValue(); } },
                 { "token_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.BearerTokenType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTokenType = default; _explicitNullProperties?.Remove("token_type"); AdditionalData["token_type"] = unknown; } else { TokenType = parsed; AdditionalData.Remove("token_type"); } } },
                 { "workspace_icon", n => { WorkspaceIcon = n.GetStringValue(); } },
                 { "workspace_id", n => { WorkspaceId = n.GetGuidValue(); } },
@@ -153,9 +147,8 @@ namespace Soenneker.Notion.OpenApiClient.Models
             writer.WriteStringValue("access_token", AccessToken);
             writer.WriteGuidValue("bot_id", BotId);
             writer.WriteGuidValue("duplicated_template_id", DuplicatedTemplateId);
-            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.AuthorizationCodeOrRefreshTokenOwner>("owner", Owner);
+            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwner>("owner", Owner);
             writer.WriteStringValue("refresh_token", RefreshToken);
-            writer.WriteGuidValue("request_id", RequestId);
             writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.BearerTokenType>("token_type", TokenType);
             writer.WriteStringValue("workspace_icon", WorkspaceIcon);
             writer.WriteGuidValue("workspace_id", WorkspaceId);

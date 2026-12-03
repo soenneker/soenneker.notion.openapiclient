@@ -21,6 +21,8 @@ namespace Soenneker.Notion.OpenApiClient.Models
             else if (parseNode.GetChildNode("has_column_header") is { } nullNodeHasColumnHeader && nullNodeHasColumnHeader.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasColumnHeader = null;
             if (parseNode.GetChildNode("has_row_header") is null) { _explicitNullValueHasRowHeader = default!; _explicitNullProperties?.Remove("has_row_header"); }
             else if (parseNode.GetChildNode("has_row_header") is { } nullNodeHasRowHeader && nullNodeHasRowHeader.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HasRowHeader = null;
+            if (parseNode.GetChildNode("merged_cells") is null) { _explicitNullValueMergedCells = default!; _explicitNullProperties?.Remove("merged_cells"); }
+            else if (parseNode.GetChildNode("merged_cells") is { } nullNodeMergedCells && nullNodeMergedCells.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergedCells = null;
             if (parseNode.GetChildNode("table_width") is null) { _explicitNullValueTableWidth = default!; _explicitNullProperties?.Remove("table_width"); }
             else if (parseNode.GetChildNode("table_width") is { } nullNodeTableWidth && nullNodeTableWidth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TableWidth = null;
         }
@@ -33,6 +35,16 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <summary>The has_row_header property</summary>
         public bool? HasRowHeader { get => _explicitNullValueHasRowHeader; set { _explicitNullValueHasRowHeader = value; AdditionalData?.Remove("has_row_header"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("has_row_header"); else _explicitNullProperties?.Remove("has_row_header"); } }
         private bool? _explicitNullValueHasRowHeader = default!;
+        /// <summary>The merged_cells property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Notion.OpenApiClient.Models.TableMergedCellResponse>? MergedCells { get => _explicitNullValueMergedCells; set { _explicitNullValueMergedCells = value; AdditionalData?.Remove("merged_cells"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merged_cells"); else _explicitNullProperties?.Remove("merged_cells"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.TableMergedCellResponse>? _explicitNullValueMergedCells = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Notion.OpenApiClient.Models.TableMergedCellResponse> MergedCells { get => _explicitNullValueMergedCells; set { _explicitNullValueMergedCells = value; AdditionalData?.Remove("merged_cells"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("merged_cells"); else _explicitNullProperties?.Remove("merged_cells"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.TableMergedCellResponse> _explicitNullValueMergedCells = default!;
+#endif
         /// <summary>The table_width property</summary>
         public int? TableWidth { get => _explicitNullValueTableWidth; set { _explicitNullValueTableWidth = value; AdditionalData?.Remove("table_width"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("table_width"); else _explicitNullProperties?.Remove("table_width"); } }
         private int? _explicitNullValueTableWidth = default!;
@@ -59,10 +71,11 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "has_column_header", n => { HasColumnHeader = n.GetBoolValue(); } },
                 { "has_row_header", n => { HasRowHeader = n.GetBoolValue(); } },
+                { "merged_cells", n => { MergedCells = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.TableMergedCellResponse>(global::Soenneker.Notion.OpenApiClient.Models.TableMergedCellResponse.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "table_width", n => { TableWidth = n.GetIntValue(); } },
             };
         }
@@ -75,6 +88,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("has_column_header", HasColumnHeader);
             writer.WriteBoolValue("has_row_header", HasRowHeader);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.TableMergedCellResponse>("merged_cells", MergedCells);
             writer.WriteIntValue("table_width", TableWidth);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

@@ -6631,7 +6631,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthorizationCodeOrRefreshToken"
+                  "$ref": "#/components/schemas/CreateAToken200Response"
                 }
               }
             }
@@ -6667,7 +6667,8 @@
         ],
         "x-notion-docs-ref": "https://developers.notion.com/reference/create-a-token",
         "x-notion-docs-guides": [
-          "https://developers.notion.com/guides/authorization/overview"
+          "https://developers.notion.com/guides/authorization/overview",
+          "https://developers.notion.com/guides/connections-and-tokens/rotate-internal-connection-tokens"
         ]
       }
     },
@@ -8503,7 +8504,8 @@
         "required": [
           "has_column_header",
           "has_row_header",
-          "table_width"
+          "table_width",
+          "merged_cells"
         ],
         "type": "object",
         "properties": {
@@ -8516,6 +8518,12 @@
           "table_width": {
             "minimum": 1,
             "type": "integer"
+          },
+          "merged_cells": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableMergedCellResponse"
+            }
           }
         }
       },
@@ -16475,6 +16483,33 @@
           }
         },
         "additionalProperties": false
+      },
+      "TableMergedCellResponse": {
+        "required": [
+          "row_index",
+          "column_index",
+          "row_span",
+          "column_span"
+        ],
+        "type": "object",
+        "properties": {
+          "row_index": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "column_index": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "row_span": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "column_span": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        }
       },
       "TableRequestWithTableRowChildren": {
         "required": [
@@ -28022,6 +28057,9 @@
         "properties": {
           "parent": {
             "$ref": "#/components/schemas/MovePageRequestParent"
+          },
+          "missing_properties": {
+            "$ref": "#/components/schemas/MovePageRequestMissingProperties"
           }
         }
       },
@@ -30251,7 +30289,8 @@
           "propertyName": "grant_type",
           "mapping": {
             "authorization_code": "#/components/schemas/CreateATokenRequestAuthorizationCodeVariant",
-            "refresh_token": "#/components/schemas/CreateATokenRequestRefreshTokenVariant"
+            "refresh_token": "#/components/schemas/CreateATokenRequestRefreshTokenVariant",
+            "urn:ietf:params:oauth:grant-type:token-exchange": "#/components/schemas/CreateATokenRequestTokenExchangeVariant"
           }
         },
         "x-client-original-tagged-union": {
@@ -30261,13 +30300,17 @@
             },
             {
               "$ref": "#/components/schemas/CreateATokenRequestRefreshToken"
+            },
+            {
+              "$ref": "#/components/schemas/CreateATokenRequestTokenExchange"
             }
           ],
           "discriminator": {
             "propertyName": "grant_type",
             "mapping": {
               "authorization_code": "#/components/schemas/CreateATokenRequestAuthorizationCode",
-              "refresh_token": "#/components/schemas/CreateATokenRequestRefreshToken"
+              "refresh_token": "#/components/schemas/CreateATokenRequestRefreshToken",
+              "urn:ietf:params:oauth:grant-type:token-exchange": "#/components/schemas/CreateATokenRequestTokenExchange"
             }
           }
         },
@@ -30281,68 +30324,15 @@
           "grant_type"
         ]
       },
-      "AuthorizationCodeOrRefreshToken": {
-        "title": "Authorization code or refresh token",
-        "required": [
-          "access_token",
-          "token_type",
-          "refresh_token",
-          "bot_id",
-          "workspace_icon",
-          "workspace_name",
-          "workspace_id",
-          "owner",
-          "duplicated_template_id"
-        ],
-        "type": "object",
-        "properties": {
-          "access_token": {
-            "type": "string"
+      "CreateAToken200Response": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshToken"
           },
-          "token_type": {
-            "$ref": "#/components/schemas/BearerTokenType"
-          },
-          "refresh_token": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "bot_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "workspace_icon": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "workspace_name": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "workspace_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "owner": {
-            "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwner"
-          },
-          "duplicated_template_id": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "uuid"
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid"
+          {
+            "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchange"
           }
-        }
+        ]
       },
       "RevokeTokenRequest": {
         "required": [
@@ -32806,40 +32796,129 @@
           "type"
         ]
       },
-      "AuthorizationCodeOrRefreshTokenOwner": {
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "user": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerUserVariant",
-            "workspace": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerWorkspaceVariant"
-          }
-        },
-        "x-client-original-tagged-union": {
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerUser"
-            },
-            {
-              "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerWorkspace"
-            }
-          ],
-          "discriminator": {
-            "propertyName": "type",
-            "mapping": {
-              "user": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerUser",
-              "workspace": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerWorkspace"
-            }
-          }
-        },
+      "CreateAToken200ResponseAuthorizationCodeOrRefreshToken": {
+        "title": "Authorization code or refresh token",
+        "required": [
+          "access_token",
+          "token_type",
+          "refresh_token",
+          "bot_id",
+          "workspace_icon",
+          "workspace_name",
+          "workspace_id",
+          "owner",
+          "duplicated_template_id"
+        ],
         "type": "object",
         "properties": {
-          "type": {
+          "access_token": {
             "type": "string"
+          },
+          "token_type": {
+            "$ref": "#/components/schemas/BearerTokenType"
+          },
+          "refresh_token": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "bot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_icon": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "workspace_name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwner"
+          },
+          "duplicated_template_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
           }
-        },
+        }
+      },
+      "CreateAToken200ResponseTokenExchange": {
+        "title": "Token exchange",
         "required": [
-          "type"
-        ]
+          "access_token",
+          "token_type",
+          "issued_token_type",
+          "bot_id",
+          "workspace_icon",
+          "workspace_name",
+          "workspace_id",
+          "owner",
+          "duplicated_template_id"
+        ],
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "token_type": {
+            "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeTokenType"
+          },
+          "issued_token_type": {
+            "$ref": "#/components/schemas/UrnColonIetfColonParamsColonOAuthColonTokenTypeColonAccessTokenIssuedTokenType"
+          },
+          "bot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_icon": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "workspace_name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwner"
+          },
+          "duplicated_template_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "refresh_token": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "expires_in": {
+            "type": "integer"
+          }
+        }
       },
       "ErrorApi403OneOf2AdditionalData": {
         "allOf": [
@@ -33747,6 +33826,76 @@
           }
         },
         "additionalProperties": false
+      },
+      "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwner": {
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "user": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserVariant",
+            "workspace": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerWorkspaceVariant"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUser"
+            },
+            {
+              "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerWorkspace"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "user": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUser",
+              "workspace": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerWorkspace"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "CreateAToken200ResponseTokenExchangeOwner": {
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "user": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerUserVariant",
+            "workspace": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerWorkspaceVariant"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerUser"
+            },
+            {
+              "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerWorkspace"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "user": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerUser",
+              "workspace": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerWorkspace"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
       },
       "UpdateABlockRequestAnyOf1LinkToPageLinkToPagePageId": {
         "title": "Page Id",
@@ -35011,16 +35160,6 @@
           "type"
         ]
       },
-      "AuthorizationCodeOrRefreshTokenOwnerUserUser": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerUserUserPerson"
-          },
-          {
-            "$ref": "#/components/schemas/PartialUserObjectResponse"
-          }
-        ]
-      },
       "UpdateADataSourceRequestPropertiesAdditionalPropertiesOneOf1AllOf1MultiSelectMultiSelectOptionsItem": {
         "oneOf": [
           {
@@ -35836,43 +35975,25 @@
         },
         "additionalProperties": false
       },
-      "AuthorizationCodeOrRefreshTokenOwnerUserUserPerson": {
-        "title": "Person",
-        "required": [
-          "type",
-          "person",
-          "name",
-          "avatar_url",
-          "id",
-          "object"
-        ],
-        "type": "object",
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerUserUserPersonType"
+      "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUser": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUserPerson"
           },
-          "person": {
-            "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerUserUserPersonPerson"
-          },
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "avatar_url": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "id": {
-            "type": "string"
-          },
-          "object": {
-            "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerUserUserPersonObject"
+          {
+            "$ref": "#/components/schemas/PartialUserObjectResponse"
           }
-        }
+        ]
+      },
+      "CreateAToken200ResponseTokenExchangeOwnerUserUser": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerUserUserPerson"
+          },
+          {
+            "$ref": "#/components/schemas/PartialUserObjectResponse"
+          }
+        ]
       },
       "QueryAgentsRequestFilterOneOf2OneOf1AndItemOneOf2OneOf1AndItem": {
         "discriminator": {
@@ -36699,6 +36820,82 @@
             "$ref": "#/components/schemas/QuerySessionEventsRequestFilterOneOf6OrItemOneOf6OrItemOneOf6"
           }
         ]
+      },
+      "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUserPerson": {
+        "title": "Person",
+        "required": [
+          "type",
+          "person",
+          "name",
+          "avatar_url",
+          "id",
+          "object"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUserPersonType"
+          },
+          "person": {
+            "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUserPersonPerson"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "avatar_url": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "object": {
+            "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUserPersonObject"
+          }
+        }
+      },
+      "CreateAToken200ResponseTokenExchangeOwnerUserUserPerson": {
+        "title": "Person",
+        "required": [
+          "type",
+          "person",
+          "name",
+          "avatar_url",
+          "id",
+          "object"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerUserUserPersonType"
+          },
+          "person": {
+            "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerUserUserPersonPerson"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "avatar_url": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "object": {
+            "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerUserUserPersonObject"
+          }
+        }
       },
       "QueryAgents200ResponseResultsItemOneOf1ConnectionsItemOneOf2AccountOneOf1": {
         "required": [
@@ -40763,7 +40960,18 @@
         },
         "additionalProperties": false
       },
-      "AuthorizationCodeOrRefreshTokenOwnerUserUserPersonPerson": {
+      "UpdateADataSourceRequestPropertiesAdditionalPropertiesOneOf1AllOf1RelationRelationAllOf1DualPropertyDualProperty": {
+        "type": "object",
+        "properties": {
+          "synced_property_id": {
+            "type": "string"
+          },
+          "synced_property_name": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUserPersonPerson": {
         "required": [
           "email"
         ],
@@ -40778,16 +40986,20 @@
         },
         "additionalProperties": false
       },
-      "UpdateADataSourceRequestPropertiesAdditionalPropertiesOneOf1AllOf1RelationRelationAllOf1DualPropertyDualProperty": {
+      "CreateAToken200ResponseTokenExchangeOwnerUserUserPersonPerson": {
+        "required": [
+          "email"
+        ],
         "type": "object",
         "properties": {
-          "synced_property_id": {
+          "email": {
             "type": "string"
           },
-          "synced_property_name": {
-            "type": "string"
+          "email_verified": {
+            "type": "boolean"
           }
-        }
+        },
+        "additionalProperties": false
       },
       "QueryAgentsRequestFilterOneOf2OneOf1AndItemOneOf2OneOf1AndItemOneOf1Id": {
         "required": [
@@ -60866,6 +61078,28 @@
           ]
         }
       },
+      "MovePageRequestMissingProperties": {
+        "enum": [
+          "add",
+          "omit"
+        ],
+        "type": "string",
+        "description": "Applies to moves into a data source. \u0060add\u0060 (default) adds supported properties with values when you can edit the destination schema. \u0060omit\u0060 skips adding properties, as does \u0060add\u0060 without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don\u0027t copy unique IDs or verification values to a different property.",
+        "x-ms-enum": {
+          "name": "MovePageRequestMissingProperties",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "add",
+              "name": "Add"
+            },
+            {
+              "value": "omit",
+              "name": "Omit"
+            }
+          ]
+        }
+      },
       "UpdatePageMarkdownRequestMarkdownVersion": {
         "enum": [
           "v1",
@@ -62523,23 +62757,6 @@
           ]
         }
       },
-      "BearerTokenType": {
-        "enum": [
-          "bearer"
-        ],
-        "type": "string",
-        "x-client-original-const": "bearer",
-        "x-ms-enum": {
-          "name": "BearerTokenType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "bearer",
-              "name": "Bearer"
-            }
-          ]
-        }
-      },
       "CompletedStatus": {
         "enum": [
           "completed"
@@ -63655,6 +63872,108 @@
             {
               "value": "refresh_token",
               "name": "RefreshToken"
+            }
+          ]
+        }
+      },
+      "UrnColonIetfColonParamsColonOAuthColonGrantTypeColonTokenExchangeGrantType": {
+        "enum": [
+          "urn:ietf:params:oauth:grant-type:token-exchange"
+        ],
+        "type": "string",
+        "x-client-original-const": "urn:ietf:params:oauth:grant-type:token-exchange",
+        "x-ms-enum": {
+          "name": "UrnColonIetfColonParamsColonOAuthColonGrantTypeColonTokenExchangeGrantType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "urn:ietf:params:oauth:grant-type:token-exchange",
+              "name": "UrnColonIetfColonParamsColonOauthColonGrantTypeColonTokenExchange"
+            }
+          ]
+        }
+      },
+      "UrnColonIetfColonParamsColonOAuthColonTokenTypeColonAccessTokenSubjectTokenType": {
+        "enum": [
+          "urn:ietf:params:oauth:token-type:access_token"
+        ],
+        "type": "string",
+        "x-client-original-const": "urn:ietf:params:oauth:token-type:access_token",
+        "x-ms-enum": {
+          "name": "UrnColonIetfColonParamsColonOAuthColonTokenTypeColonAccessTokenSubjectTokenType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "urn:ietf:params:oauth:token-type:access_token",
+              "name": "UrnColonIetfColonParamsColonOauthColonTokenTypeColonAccessToken"
+            }
+          ]
+        }
+      },
+      "UrnColonIetfColonParamsColonOAuthColonClientAssertionTypeColonJwtBearerClientAssertionType": {
+        "enum": [
+          "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
+        ],
+        "type": "string",
+        "x-client-original-const": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+        "x-ms-enum": {
+          "name": "UrnColonIetfColonParamsColonOAuthColonClientAssertionTypeColonJwtBearerClientAssertionType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+              "name": "UrnColonIetfColonParamsColonOauthColonClientAssertionTypeColonJwtBearer"
+            }
+          ]
+        }
+      },
+      "BearerTokenType": {
+        "enum": [
+          "bearer"
+        ],
+        "type": "string",
+        "x-client-original-const": "bearer",
+        "x-ms-enum": {
+          "name": "BearerTokenType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bearer",
+              "name": "Bearer"
+            }
+          ]
+        }
+      },
+      "CreateAToken200ResponseTokenExchangeTokenType": {
+        "enum": [
+          "bearer"
+        ],
+        "type": "string",
+        "x-client-original-const": "bearer",
+        "x-ms-enum": {
+          "name": "CreateAToken200ResponseTokenExchangeTokenType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bearer",
+              "name": "Bearer"
+            }
+          ]
+        }
+      },
+      "UrnColonIetfColonParamsColonOAuthColonTokenTypeColonAccessTokenIssuedTokenType": {
+        "enum": [
+          "urn:ietf:params:oauth:token-type:access_token"
+        ],
+        "type": "string",
+        "x-client-original-const": "urn:ietf:params:oauth:token-type:access_token",
+        "x-ms-enum": {
+          "name": "UrnColonIetfColonParamsColonOAuthColonTokenTypeColonAccessTokenIssuedTokenType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "urn:ietf:params:oauth:token-type:access_token",
+              "name": "UrnColonIetfColonParamsColonOauthColonTokenTypeColonAccessToken"
             }
           ]
         }
@@ -65789,40 +66108,6 @@
           ]
         }
       },
-      "AuthorizationCodeOrRefreshTokenOwnerUserType": {
-        "enum": [
-          "user"
-        ],
-        "type": "string",
-        "x-client-original-const": "user",
-        "x-ms-enum": {
-          "name": "AuthorizationCodeOrRefreshTokenOwnerUserType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "user",
-              "name": "User"
-            }
-          ]
-        }
-      },
-      "AuthorizationCodeOrRefreshTokenOwnerWorkspaceType": {
-        "enum": [
-          "workspace"
-        ],
-        "type": "string",
-        "x-client-original-const": "workspace",
-        "x-ms-enum": {
-          "name": "AuthorizationCodeOrRefreshTokenOwnerWorkspaceType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "workspace",
-              "name": "Workspace"
-            }
-          ]
-        }
-      },
       "UpdatePageMarkdownRequestAllOf1InsertContentInsertContentPositionOneOf1Type": {
         "enum": [
           "start"
@@ -67444,6 +67729,74 @@
             {
               "value": "hidden",
               "name": "Hidden"
+            }
+          ]
+        }
+      },
+      "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserType": {
+        "enum": [
+          "user"
+        ],
+        "type": "string",
+        "x-client-original-const": "user",
+        "x-ms-enum": {
+          "name": "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            }
+          ]
+        }
+      },
+      "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerWorkspaceType": {
+        "enum": [
+          "workspace"
+        ],
+        "type": "string",
+        "x-client-original-const": "workspace",
+        "x-ms-enum": {
+          "name": "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerWorkspaceType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "workspace",
+              "name": "Workspace"
+            }
+          ]
+        }
+      },
+      "CreateAToken200ResponseTokenExchangeOwnerUserType": {
+        "enum": [
+          "user"
+        ],
+        "type": "string",
+        "x-client-original-const": "user",
+        "x-ms-enum": {
+          "name": "CreateAToken200ResponseTokenExchangeOwnerUserType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            }
+          ]
+        }
+      },
+      "CreateAToken200ResponseTokenExchangeOwnerWorkspaceType": {
+        "enum": [
+          "workspace"
+        ],
+        "type": "string",
+        "x-client-original-const": "workspace",
+        "x-ms-enum": {
+          "name": "CreateAToken200ResponseTokenExchangeOwnerWorkspaceType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "workspace",
+              "name": "Workspace"
             }
           ]
         }
@@ -69200,40 +69553,6 @@
           ]
         }
       },
-      "AuthorizationCodeOrRefreshTokenOwnerUserUserPersonType": {
-        "enum": [
-          "person"
-        ],
-        "type": "string",
-        "x-client-original-const": "person",
-        "x-ms-enum": {
-          "name": "AuthorizationCodeOrRefreshTokenOwnerUserUserPersonType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "person",
-              "name": "Person"
-            }
-          ]
-        }
-      },
-      "AuthorizationCodeOrRefreshTokenOwnerUserUserPersonObject": {
-        "enum": [
-          "user"
-        ],
-        "type": "string",
-        "x-client-original-const": "user",
-        "x-ms-enum": {
-          "name": "AuthorizationCodeOrRefreshTokenOwnerUserUserPersonObject",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "user",
-              "name": "User"
-            }
-          ]
-        }
-      },
       "UpdateADataSourceRequestPropertiesAdditionalPropertiesOneOf1AllOf1RelationRelationAllOf1SinglePropertyType": {
         "enum": [
           "single_property"
@@ -69482,6 +69801,74 @@
             {
               "value": "hidden",
               "name": "Hidden"
+            }
+          ]
+        }
+      },
+      "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUserPersonType": {
+        "enum": [
+          "person"
+        ],
+        "type": "string",
+        "x-client-original-const": "person",
+        "x-ms-enum": {
+          "name": "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUserPersonType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "person",
+              "name": "Person"
+            }
+          ]
+        }
+      },
+      "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUserPersonObject": {
+        "enum": [
+          "user"
+        ],
+        "type": "string",
+        "x-client-original-const": "user",
+        "x-ms-enum": {
+          "name": "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUserPersonObject",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            }
+          ]
+        }
+      },
+      "CreateAToken200ResponseTokenExchangeOwnerUserUserPersonType": {
+        "enum": [
+          "person"
+        ],
+        "type": "string",
+        "x-client-original-const": "person",
+        "x-ms-enum": {
+          "name": "CreateAToken200ResponseTokenExchangeOwnerUserUserPersonType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "person",
+              "name": "Person"
+            }
+          ]
+        }
+      },
+      "CreateAToken200ResponseTokenExchangeOwnerUserUserPersonObject": {
+        "enum": [
+          "user"
+        ],
+        "type": "string",
+        "x-client-original-const": "user",
+        "x-ms-enum": {
+          "name": "CreateAToken200ResponseTokenExchangeOwnerUserUserPersonObject",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
             }
           ]
         }
@@ -83515,6 +83902,44 @@
           }
         ]
       },
+      "CreateATokenRequestTokenExchangeVariant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateATokenRequest"
+          },
+          {
+            "title": "Token exchange",
+            "required": [
+              "grant_type",
+              "subject_token",
+              "subject_token_type",
+              "client_assertion_type",
+              "client_assertion"
+            ],
+            "type": "object",
+            "properties": {
+              "grant_type": {
+                "$ref": "#/components/schemas/UrnColonIetfColonParamsColonOAuthColonGrantTypeColonTokenExchangeGrantType"
+              },
+              "subject_token": {
+                "type": "string"
+              },
+              "subject_token_type": {
+                "$ref": "#/components/schemas/UrnColonIetfColonParamsColonOAuthColonTokenTypeColonAccessTokenSubjectTokenType"
+              },
+              "client_assertion_type": {
+                "$ref": "#/components/schemas/UrnColonIetfColonParamsColonOAuthColonClientAssertionTypeColonJwtBearerClientAssertionType"
+              },
+              "client_assertion": {
+                "type": "string"
+              },
+              "client_id": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
       "PostPageRequestTemplateAnyOf1Variant": {
         "allOf": [
           {
@@ -85359,54 +85784,6 @@
           }
         ]
       },
-      "AuthorizationCodeOrRefreshTokenOwnerUserVariant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwner"
-          },
-          {
-            "title": "User",
-            "required": [
-              "type",
-              "user"
-            ],
-            "type": "object",
-            "properties": {
-              "type": {
-                "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerUserType"
-              },
-              "user": {
-                "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerUserUser"
-              }
-            }
-          }
-        ]
-      },
-      "AuthorizationCodeOrRefreshTokenOwnerWorkspaceVariant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwner"
-          },
-          {
-            "title": "Workspace",
-            "required": [
-              "type",
-              "workspace"
-            ],
-            "type": "object",
-            "properties": {
-              "type": {
-                "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerWorkspaceType"
-              },
-              "workspace": {
-                "type": "boolean",
-                "default": true,
-                "x-client-original-const": true
-              }
-            }
-          }
-        ]
-      },
       "UpdatePageMarkdownRequestAllOf1InsertContentInsertContentPositionOneOf1Variant": {
         "allOf": [
           {
@@ -86343,6 +86720,102 @@
               }
             },
             "additionalProperties": false
+          }
+        ]
+      },
+      "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserVariant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwner"
+          },
+          {
+            "title": "User",
+            "required": [
+              "type",
+              "user"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserType"
+              },
+              "user": {
+                "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUser"
+              }
+            }
+          }
+        ]
+      },
+      "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerWorkspaceVariant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwner"
+          },
+          {
+            "title": "Workspace",
+            "required": [
+              "type",
+              "workspace"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerWorkspaceType"
+              },
+              "workspace": {
+                "type": "boolean",
+                "default": true,
+                "x-client-original-const": true
+              }
+            }
+          }
+        ]
+      },
+      "CreateAToken200ResponseTokenExchangeOwnerUserVariant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwner"
+          },
+          {
+            "title": "User",
+            "required": [
+              "type",
+              "user"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerUserType"
+              },
+              "user": {
+                "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerUserUser"
+              }
+            }
+          }
+        ]
+      },
+      "CreateAToken200ResponseTokenExchangeOwnerWorkspaceVariant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwner"
+          },
+          {
+            "title": "Workspace",
+            "required": [
+              "type",
+              "workspace"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerWorkspaceType"
+              },
+              "workspace": {
+                "type": "boolean",
+                "default": true,
+                "x-client-original-const": true
+              }
+            }
           }
         ]
       },
@@ -99490,6 +99963,37 @@
         }
       }
     },
+    "CreateATokenRequestTokenExchange": {
+      "title": "Token exchange",
+      "required": [
+        "grant_type",
+        "subject_token",
+        "subject_token_type",
+        "client_assertion_type",
+        "client_assertion"
+      ],
+      "type": "object",
+      "properties": {
+        "grant_type": {
+          "$ref": "#/components/schemas/UrnColonIetfColonParamsColonOAuthColonGrantTypeColonTokenExchangeGrantType"
+        },
+        "subject_token": {
+          "type": "string"
+        },
+        "subject_token_type": {
+          "$ref": "#/components/schemas/UrnColonIetfColonParamsColonOAuthColonTokenTypeColonAccessTokenSubjectTokenType"
+        },
+        "client_assertion_type": {
+          "$ref": "#/components/schemas/UrnColonIetfColonParamsColonOAuthColonClientAssertionTypeColonJwtBearerClientAssertionType"
+        },
+        "client_assertion": {
+          "type": "string"
+        },
+        "client_id": {
+          "type": "string"
+        }
+      }
+    },
     "GetBlockChildren200ResponseResultsItem": {
       "anyOf": [
         {
@@ -100918,40 +101422,6 @@
       },
       "additionalProperties": false
     },
-    "AuthorizationCodeOrRefreshTokenOwnerUser": {
-      "title": "User",
-      "required": [
-        "type",
-        "user"
-      ],
-      "type": "object",
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerUserType"
-        },
-        "user": {
-          "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerUserUser"
-        }
-      }
-    },
-    "AuthorizationCodeOrRefreshTokenOwnerWorkspace": {
-      "title": "Workspace",
-      "required": [
-        "type",
-        "workspace"
-      ],
-      "type": "object",
-      "properties": {
-        "type": {
-          "$ref": "#/components/schemas/AuthorizationCodeOrRefreshTokenOwnerWorkspaceType"
-        },
-        "workspace": {
-          "type": "boolean",
-          "default": true,
-          "x-client-original-const": true
-        }
-      }
-    },
     "UpdatePageMarkdownRequestAllOf1InsertContentInsertContentPositionOneOf1": {
       "required": [
         "type"
@@ -102046,6 +102516,74 @@
       "type": "string",
       "x-client-inline-scalar": true,
       "description": "The agent ID (a UUID), or \u0060notion_ai\u0060 for the personal agent. Endpoint-specific restrictions still apply."
+    },
+    "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUser": {
+      "title": "User",
+      "required": [
+        "type",
+        "user"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserType"
+        },
+        "user": {
+          "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerUserUser"
+        }
+      }
+    },
+    "CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerWorkspace": {
+      "title": "Workspace",
+      "required": [
+        "type",
+        "workspace"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/CreateAToken200ResponseAuthorizationCodeOrRefreshTokenOwnerWorkspaceType"
+        },
+        "workspace": {
+          "type": "boolean",
+          "default": true,
+          "x-client-original-const": true
+        }
+      }
+    },
+    "CreateAToken200ResponseTokenExchangeOwnerUser": {
+      "title": "User",
+      "required": [
+        "type",
+        "user"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerUserType"
+        },
+        "user": {
+          "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerUserUser"
+        }
+      }
+    },
+    "CreateAToken200ResponseTokenExchangeOwnerWorkspace": {
+      "title": "Workspace",
+      "required": [
+        "type",
+        "workspace"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/CreateAToken200ResponseTokenExchangeOwnerWorkspaceType"
+        },
+        "workspace": {
+          "type": "boolean",
+          "default": true,
+          "x-client-original-const": true
+        }
+      }
     },
     "RetrieveAsyncTask200ResponseOneOf3ErrorOneOf1AdditionalDataAdditionalProperties": {
       "oneOf": [

@@ -17,12 +17,17 @@ namespace Soenneker.Notion.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("missing_properties") is null) { _explicitNullValueMissingProperties = default!; _explicitNullProperties?.Remove("missing_properties"); }
+            else if (parseNode.GetChildNode("missing_properties") is { } nullNodeMissingProperties && nullNodeMissingProperties.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MissingProperties = null;
             if (parseNode.GetChildNode("parent") is null) { _explicitNullValueParent = default!; _explicitNullProperties?.Remove("parent"); }
             else if (parseNode.GetChildNode("parent") is { } nullNodeParent && nullNodeParent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Parent = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Applies to moves into a data source. `add` (default) adds supported properties with values when you can edit the destination schema. `omit` skips adding properties, as does `add` without schema edit permission. Both modes carry supported values into compatible properties. Relations need a unique match by name and target data source, and both sides must be one-way. Moves don&apos;t copy unique IDs or verification values to a different property.</summary>
+        public global::Soenneker.Notion.OpenApiClient.Models.MovePageRequestMissingProperties? MissingProperties { get => _explicitNullValueMissingProperties; set { _explicitNullValueMissingProperties = value; AdditionalData?.Remove("missing_properties"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("missing_properties"); else _explicitNullProperties?.Remove("missing_properties"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.MovePageRequestMissingProperties? _explicitNullValueMissingProperties = default!;
         /// <summary>The new parent of the page.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,6 +63,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "missing_properties", n => { var parsed = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.MovePageRequestMissingProperties>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMissingProperties = default; _explicitNullProperties?.Remove("missing_properties"); AdditionalData["missing_properties"] = unknown; } else { MissingProperties = parsed; AdditionalData.Remove("missing_properties"); } } },
                 { "parent", n => { Parent = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.MovePageRequestParent>(global::Soenneker.Notion.OpenApiClient.Models.MovePageRequestParent.CreateFromDiscriminatorValue); } },
             };
         }
@@ -68,6 +74,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.MovePageRequestMissingProperties>("missing_properties", MissingProperties);
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.MovePageRequestParent>("parent", Parent);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

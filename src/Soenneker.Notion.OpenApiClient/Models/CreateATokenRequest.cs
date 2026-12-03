@@ -53,6 +53,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
             {
                 "authorization_code" => new global::Soenneker.Notion.OpenApiClient.Models.CreateATokenRequestAuthorizationCodeVariant(),
                 "refresh_token" => new global::Soenneker.Notion.OpenApiClient.Models.CreateATokenRequestRefreshTokenVariant(),
+                "urn:ietf:params:oauth:grant-type:token-exchange" => new global::Soenneker.Notion.OpenApiClient.Models.CreateATokenRequestTokenExchangeVariant(),
                 _ => new global::Soenneker.Notion.OpenApiClient.Models.CreateATokenRequest(),
             };
         }
