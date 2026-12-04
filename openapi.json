@@ -13779,7 +13779,7 @@
 											}
 										]
 									},
-									"maxItems": 100
+									"maxItems": 1000
 								},
 								"type": {
 									"type": "string",
@@ -14730,8 +14730,7 @@
 									"$ref": "#/components/schemas/groupObjectResponse"
 								}
 							]
-						},
-						"maxItems": 100
+						}
 					}
 				},
 				"additionalProperties": false,
@@ -43293,7 +43292,7 @@
 		},
 		"/v1/oauth/token": {
 			"post": {
-				"summary": "Exchange an authorization code for an access and refresh token",
+				"summary": "Create a token",
 				"operationId": "create-a-token",
 				"security": [
 					{

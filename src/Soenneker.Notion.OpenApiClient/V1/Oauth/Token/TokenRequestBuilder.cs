@@ -34,7 +34,7 @@ namespace Soenneker.Notion.OpenApiClient.V1.Oauth.Token
         {
         }
         /// <summary>
-        /// Exchange an authorization code for an access and refresh token
+        /// Create a token
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Notion.OpenApiClient.V1.Oauth.Token
             return await RequestAdapter.SendAsync<global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200Response>(requestInfo, global::Soenneker.Notion.OpenApiClient.Models.CreateAToken200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Exchange an authorization code for an access and refresh token
+        /// Create a token
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
