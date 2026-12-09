@@ -23,6 +23,8 @@ namespace Soenneker.Notion.OpenApiClient.Models
             else if (parseNode.GetChildNode("created_by") is { } nullNodeCreatedBy && nullNodeCreatedBy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedBy = null;
             if (parseNode.GetChildNode("created_time") is null) { _explicitNullValueCreatedTime = default!; _explicitNullProperties?.Remove("created_time"); }
             else if (parseNode.GetChildNode("created_time") is { } nullNodeCreatedTime && nullNodeCreatedTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedTime = null;
+            if (parseNode.GetChildNode("custom_page") is null) { _explicitNullValueCustomPage = default!; _explicitNullProperties?.Remove("custom_page"); }
+            else if (parseNode.GetChildNode("custom_page") is { } nullNodeCustomPage && nullNodeCustomPage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomPage = null;
             if (parseNode.GetChildNode("icon") is null) { _explicitNullValueIcon = default!; _explicitNullProperties?.Remove("icon"); }
             else if (parseNode.GetChildNode("icon") is { } nullNodeIcon && nullNodeIcon.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Icon = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
@@ -72,6 +74,16 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <summary>Date and time when this page was created.</summary>
         public DateTimeOffset? CreatedTime { get => _explicitNullValueCreatedTime; set { _explicitNullValueCreatedTime = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created_time"); else _explicitNullProperties?.Remove("created_time"); } }
         private DateTimeOffset? _explicitNullValueCreatedTime = default!;
+        /// <summary>The custom_page property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationResponse? CustomPage { get => _explicitNullValueCustomPage; set { _explicitNullValueCustomPage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_page"); else _explicitNullProperties?.Remove("custom_page"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationResponse? _explicitNullValueCustomPage = default!;
+#nullable restore
+#else
+        public global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationResponse CustomPage { get => _explicitNullValueCustomPage; set { _explicitNullValueCustomPage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_page"); else _explicitNullProperties?.Remove("custom_page"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationResponse _explicitNullValueCustomPage = default!;
+#endif
         /// <summary>Page icon.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -166,11 +178,12 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "cover", n => { Cover = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PageCoverResponse>(global::Soenneker.Notion.OpenApiClient.Models.PageCoverResponse.CreateFromDiscriminatorValue); } },
                 { "created_by", n => { CreatedBy = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PartialUserObjectResponse>(global::Soenneker.Notion.OpenApiClient.Models.PartialUserObjectResponse.CreateFromDiscriminatorValue); } },
                 { "created_time", n => { CreatedTime = n.GetDateTimeOffsetValue(); } },
+                { "custom_page", n => { CustomPage = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationResponse>(global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationResponse.CreateFromDiscriminatorValue); } },
                 { "icon", n => { Icon = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PageIconResponse>(global::Soenneker.Notion.OpenApiClient.Models.PageIconResponse.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "in_trash", n => { InTrash = n.GetBoolValue(); } },
@@ -195,6 +208,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PageCoverResponse>("cover", Cover);
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PartialUserObjectResponse>("created_by", CreatedBy);
             writer.WriteDateTimeOffsetValue("created_time", CreatedTime);
+            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationResponse>("custom_page", CustomPage);
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PageIconResponse>("icon", Icon);
             writer.WriteGuidValue("id", Id);
             writer.WriteBoolValue("in_trash", InTrash);

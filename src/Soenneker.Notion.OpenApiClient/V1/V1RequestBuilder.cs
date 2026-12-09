@@ -7,6 +7,7 @@ using Soenneker.Notion.OpenApiClient.V1.Ai;
 using Soenneker.Notion.OpenApiClient.V1.Async_tasks;
 using Soenneker.Notion.OpenApiClient.V1.Blocks;
 using Soenneker.Notion.OpenApiClient.V1.Comments;
+using Soenneker.Notion.OpenApiClient.V1.Custom_block_definitions;
 using Soenneker.Notion.OpenApiClient.V1.Custom_emojis;
 using Soenneker.Notion.OpenApiClient.V1.Data_sources;
 using Soenneker.Notion.OpenApiClient.V1.Databases;
@@ -54,6 +55,11 @@ namespace Soenneker.Notion.OpenApiClient.V1
         public global::Soenneker.Notion.OpenApiClient.V1.Comments.CommentsRequestBuilder Comments
         {
             get => new global::Soenneker.Notion.OpenApiClient.V1.Comments.CommentsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The custom_block_definitions property</summary>
+        public global::Soenneker.Notion.OpenApiClient.V1.Custom_block_definitions.Custom_block_definitionsRequestBuilder Custom_block_definitions
+        {
+            get => new global::Soenneker.Notion.OpenApiClient.V1.Custom_block_definitions.Custom_block_definitionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The custom_emojis property</summary>
         public global::Soenneker.Notion.OpenApiClient.V1.Custom_emojis.Custom_emojisRequestBuilder Custom_emojis

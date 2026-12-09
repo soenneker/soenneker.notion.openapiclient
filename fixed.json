@@ -3776,6 +3776,200 @@
         "x-notion-docs-ref": "https://developers.notion.com/reference/list-custom-emojis"
       }
     },
+    "/v1/custom_block_definitions/{id}": {
+      "get": {
+        "tags": [
+          "Custom block definitions"
+        ],
+        "summary": "Get custom block definition",
+        "operationId": "GetCustomBlockDefinition",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
+            "$ref": "#/components/parameters/notionVersion"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomBlockDefinitionObjectResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_400"
+          },
+          "401": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_401"
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi403Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_404"
+          },
+          "406": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_406"
+          },
+          "409": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_409"
+          },
+          "429": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_429"
+          },
+          "500": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_500"
+          },
+          "503": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_503"
+          },
+          "504": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_504"
+          },
+          "529": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_529"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "TypeScript SDK",
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst definitionId = \u00223a4b5c6d-7e8f-4a1b-9c2d-3e4f5a6b7c8d\u0022\nconst response = await notion.request({\n  method: \u0022get\u0022,\n  path: \u0022custom_block_definitions/\u0022 \u002B encodeURIComponent(definitionId)\n})"
+          }
+        ],
+        "x-notion-docs-ref": "https://developers.notion.com/reference/get-custom-block-definition"
+      },
+      "patch": {
+        "tags": [
+          "Custom block definitions"
+        ],
+        "summary": "Update custom block definition",
+        "operationId": "UpdateCustomBlockDefinition",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The [API version](/reference/versioning) to use for this request. The latest version is \u00602026-12-01\u0060.",
+            "$ref": "#/components/parameters/notionVersion"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCustomBlockDefinitionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "200 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateCustomBlockDefinition200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_400"
+          },
+          "401": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_401"
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorApi403Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_404"
+          },
+          "406": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_406"
+          },
+          "409": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_409"
+          },
+          "429": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_429"
+          },
+          "500": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_500"
+          },
+          "503": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_503"
+          },
+          "504": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_504"
+          },
+          "529": {
+            "description": "",
+            "$ref": "#/components/responses/error_api_529"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "TypeScript SDK",
+            "source": "import { Client } from \u0022@notionhq/client\u0022\n\nconst notion = new Client({\n  auth: process.env.NOTION_API_KEY,\n  notionVersion: \u00222026-12-01\u0022\n})\n\nconst definitionId = \u00223a4b5c6d-7e8f-4a1b-9c2d-3e4f5a6b7c8d\u0022\nconst response = await notion.request({\n  method: \u0022patch\u0022,\n  path: \u0022custom_block_definitions/\u0022 \u002B encodeURIComponent(definitionId),\n  body: {\n    pages: [\n      { key: \u0022brief\u0022, page_id: \u002211111111-1111-4111-8111-111111111111\u0022 }\n    ],\n    data_sources: [\n      {\n        key: \u0022tasks\u0022,\n        data_source_id: \u002222222222-2222-4222-8222-222222222222\u0022,\n        property_ids_by_key: { title: \u0022title\u0022 }\n      }\n    ]\n  }\n})"
+          }
+        ],
+        "x-notion-docs-ref": "https://developers.notion.com/reference/update-custom-block-definition"
+      }
+    },
     "/v1/views": {
       "get": {
         "tags": [
@@ -7239,6 +7433,9 @@
             "$ref": "#/components/schemas/BlockObjectRequestTableRow"
           },
           {
+            "$ref": "#/components/schemas/BlockObjectRequestCustomBlock"
+          },
+          {
             "$ref": "#/components/schemas/BlockObjectRequestTable"
           },
           {
@@ -7336,6 +7533,9 @@
             "$ref": "#/components/schemas/BlockObjectRequestWithoutChildrenTableRow"
           },
           {
+            "$ref": "#/components/schemas/BlockObjectRequestWithoutChildrenCustomBlock"
+          },
+          {
             "$ref": "#/components/schemas/BlockObjectRequestWithoutChildrenHeading1"
           },
           {
@@ -7407,6 +7607,8 @@
             "table": "#/components/schemas/BlockObjectResponseTableBlockObjectResponse",
             "table_row": "#/components/schemas/BlockObjectResponseTableRowBlockObjectResponse",
             "meeting_notes": "#/components/schemas/BlockObjectResponseMeetingNotesBlockObjectResponse",
+            "custom_block": "#/components/schemas/BlockObjectResponseCustomBlockBlockObjectResponse",
+            "custom_page": "#/components/schemas/BlockObjectResponseCustomPageBlockObjectResponse",
             "embed": "#/components/schemas/BlockObjectResponseEmbedBlockObjectResponse",
             "bookmark": "#/components/schemas/BlockObjectResponseBookmarkBlockObjectResponse",
             "image": "#/components/schemas/BlockObjectResponseImageBlockObjectResponse",
@@ -7502,6 +7704,12 @@
               "$ref": "#/components/schemas/MeetingNotesBlockObjectResponse"
             },
             {
+              "$ref": "#/components/schemas/CustomBlockBlockObjectResponse"
+            },
+            {
+              "$ref": "#/components/schemas/CustomPageBlockObjectResponse"
+            },
+            {
               "$ref": "#/components/schemas/EmbedBlockObjectResponse"
             },
             {
@@ -7559,6 +7767,8 @@
               "table": "#/components/schemas/TableBlockObjectResponse",
               "table_row": "#/components/schemas/TableRowBlockObjectResponse",
               "meeting_notes": "#/components/schemas/MeetingNotesBlockObjectResponse",
+              "custom_block": "#/components/schemas/CustomBlockBlockObjectResponse",
+              "custom_page": "#/components/schemas/CustomPageBlockObjectResponse",
               "embed": "#/components/schemas/EmbedBlockObjectResponse",
               "bookmark": "#/components/schemas/BookmarkBlockObjectResponse",
               "image": "#/components/schemas/ImageBlockObjectResponse",
@@ -7627,6 +7837,9 @@
           },
           {
             "$ref": "#/components/schemas/BlockObjectWithSingleLevelOfChildrenRequestTableRow"
+          },
+          {
+            "$ref": "#/components/schemas/BlockObjectWithSingleLevelOfChildrenRequestCustomBlock"
           },
           {
             "$ref": "#/components/schemas/BlockObjectWithSingleLevelOfChildrenRequestHeading1"
@@ -8745,6 +8958,153 @@
           }
         },
         "additionalProperties": false
+      },
+      "CustomBlockConfigurationRequest": {
+        "type": "object",
+        "properties": {
+          "data_sources": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomBlockDataSourceRequest"
+            }
+          },
+          "definition_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CustomBlockConfigurationResponse": {
+        "required": [
+          "data_sources"
+        ],
+        "type": "object",
+        "properties": {
+          "data_sources": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomBlockDataSourceResponse"
+            }
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "CustomBlockDataSourceRequest": {
+        "required": [
+          "key",
+          "data_source_id"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Stable key declared by the custom block\u0027s manifest. Identifies which slot in the block this binding fills."
+          },
+          "data_source_id": {
+            "type": "string"
+          },
+          "property_ids_by_key": {
+            "$ref": "#/components/schemas/CustomBlockDataSourceRequestPropertyIdsByKeyProperty"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CustomBlockDataSourceResponse": {
+        "required": [
+          "key",
+          "data_source_id"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "data_source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "property_ids_by_key": {
+            "$ref": "#/components/schemas/CustomBlockDataSourceResponsePropertyIdsByKeyProperty"
+          }
+        }
+      },
+      "CustomBlockDefinitionObjectResponse": {
+        "required": [
+          "object",
+          "id",
+          "is_public",
+          "bindings"
+        ],
+        "type": "object",
+        "properties": {
+          "object": {
+            "$ref": "#/components/schemas/CustomBlockDefinitionObject"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "is_public": {
+            "type": "boolean",
+            "description": "Whether the block may render for viewers outside the workspace, on Notion Sites and public pages."
+          },
+          "bindings": {
+            "$ref": "#/components/schemas/CustomBlockDefinitionObjectResponseBindings"
+          },
+          "worker_id": {
+            "type": "string",
+            "description": "Identity of the worker that owns this definition. Absent for one-off definitions."
+          },
+          "block_declaration_key": {
+            "type": "string",
+            "description": "Per-worker block key from \u0060worker.customBlock(key)\u0060 that identifies this custom block. Absent for one-off definitions."
+          },
+          "data_sources": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomBlockDefinitionObjectResponseDataSourcesItem"
+            },
+            "description": "Use \u0060bindings.data_sources\u0060.",
+            "deprecated": true
+          },
+          "active_deploy_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "manifest": {
+            "description": "The author-declared block manifest (\u0060{ version, dataSources }\u0060). Absent for pre-manifest and one-off definitions, and for a definition whose worker no longer declares its block."
+          }
+        },
+        "additionalProperties": false
+      },
+      "CustomBlockInstanceResponse": {
+        "required": [
+          "data_sources",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "data_sources": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomBlockDataSourceResponse"
+            }
+          },
+          "title": {
+            "type": "string"
+          },
+          "definition_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
       },
       "CustomEmojiPageIconRequest": {
         "title": "Custom Emoji",
@@ -13827,6 +14187,9 @@
           },
           "last_edited_by": {
             "$ref": "#/components/schemas/PartialUserObjectResponse"
+          },
+          "custom_page": {
+            "$ref": "#/components/schemas/CustomBlockConfigurationResponse"
           }
         },
         "additionalProperties": false
@@ -18506,6 +18869,25 @@
         },
         "additionalProperties": false
       },
+      "BlockObjectRequestCustomBlock": {
+        "title": "Custom Block",
+        "required": [
+          "custom_block"
+        ],
+        "type": "object",
+        "properties": {
+          "custom_block": {
+            "$ref": "#/components/schemas/CustomBlockConfigurationRequest"
+          },
+          "type": {
+            "$ref": "#/components/schemas/BlockObjectRequestCustomBlockType"
+          },
+          "object": {
+            "$ref": "#/components/schemas/BlockObjectRequestCustomBlockObject"
+          }
+        },
+        "additionalProperties": false
+      },
       "BlockObjectRequestTable": {
         "title": "Table",
         "required": [
@@ -19095,6 +19477,25 @@
         },
         "additionalProperties": false
       },
+      "BlockObjectRequestWithoutChildrenCustomBlock": {
+        "title": "Custom Block",
+        "required": [
+          "custom_block"
+        ],
+        "type": "object",
+        "properties": {
+          "custom_block": {
+            "$ref": "#/components/schemas/CustomBlockConfigurationRequest"
+          },
+          "type": {
+            "$ref": "#/components/schemas/BlockObjectRequestWithoutChildrenCustomBlockType"
+          },
+          "object": {
+            "$ref": "#/components/schemas/BlockObjectRequestWithoutChildrenCustomBlockObject"
+          }
+        },
+        "additionalProperties": false
+      },
       "BlockObjectRequestWithoutChildrenHeading1": {
         "title": "Heading 1",
         "required": [
@@ -19623,6 +20024,25 @@
           },
           "object": {
             "$ref": "#/components/schemas/BlockObjectWithSingleLevelOfChildrenRequestTableRowObject"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BlockObjectWithSingleLevelOfChildrenRequestCustomBlock": {
+        "title": "Custom Block",
+        "required": [
+          "custom_block"
+        ],
+        "type": "object",
+        "properties": {
+          "custom_block": {
+            "$ref": "#/components/schemas/CustomBlockConfigurationRequest"
+          },
+          "type": {
+            "$ref": "#/components/schemas/BlockObjectWithSingleLevelOfChildrenRequestCustomBlockType"
+          },
+          "object": {
+            "$ref": "#/components/schemas/BlockObjectWithSingleLevelOfChildrenRequestCustomBlockObject"
           }
         },
         "additionalProperties": false
@@ -25161,6 +25581,50 @@
         },
         "description": "Where to place the new database block within the parent page. Defaults to appending at the end."
       },
+      "CustomBlockDefinitionObjectResponseBindings": {
+        "type": "object",
+        "properties": {
+          "data_sources": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomBlockDefinitionObjectResponseBindingsDataSourcesItem"
+            },
+            "description": "Resolved data source bindings set on the definition."
+          },
+          "pages": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomBlockDefinitionObjectResponseBindingsPagesItem"
+            },
+            "description": "Resolved page bindings set on the definition."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Resources bound to the keys declared in the manifest."
+      },
+      "CustomBlockDefinitionObjectResponseDataSourcesItem": {
+        "required": [
+          "key",
+          "data_source_id"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Manifest data source key from \u0060worker.customBlock(...)\u0060."
+          },
+          "data_source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "property_ids_by_key": {
+            "$ref": "#/components/schemas/CustomBlockDefinitionObjectResponseDataSourcesItemPropertyIdsByKeyProperty"
+          }
+        },
+        "additionalProperties": false
+      },
       "CustomEmojiPageIconRequestCustomEmoji": {
         "required": [
           "id"
@@ -27545,6 +28009,45 @@
         "additionalProperties": false,
         "description": "Use the is_empty operator to match an unset date."
       },
+      "CustomBlockDefinitionObjectResponseBindingsDataSourcesItem": {
+        "required": [
+          "key",
+          "data_source_id"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Manifest data source key from \u0060worker.customBlock(...)\u0060."
+          },
+          "data_source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "property_ids_by_key": {
+            "$ref": "#/components/schemas/CustomBlockDefinitionObjectResponseBindingsDataSourcesItemPropertyIdsByKeyProperty"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CustomBlockDefinitionObjectResponseBindingsPagesItem": {
+        "required": [
+          "key",
+          "page_id"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Manifest page key."
+          },
+          "page_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
       "DataSourceObjectResponseSyncMetadataExternalDatabaseSync": {
         "required": [
           "sync_id",
@@ -27917,6 +28420,9 @@
           "parent": {
             "$ref": "#/components/schemas/PostPageRequestParent"
           },
+          "custom_page": {
+            "$ref": "#/components/schemas/CustomBlockConfigurationRequest"
+          },
           "properties": {
             "$ref": "#/components/schemas/PostPageRequestProperties"
           },
@@ -28008,6 +28514,9 @@
         "properties": {
           "properties": {
             "$ref": "#/components/schemas/PatchPageRequestProperties"
+          },
+          "custom_page": {
+            "$ref": "#/components/schemas/CustomBlockConfigurationRequest"
           },
           "icon": {
             "$ref": "#/components/schemas/PatchPageRequestIcon"
@@ -28318,6 +28827,9 @@
               },
               {
                 "$ref": "#/components/schemas/UpdateABlockRequestAnyOf1TableRow"
+              },
+              {
+                "$ref": "#/components/schemas/UpdateABlockRequestAnyOf1CustomBlock"
               },
               {
                 "$ref": "#/components/schemas/UpdateABlockRequestAnyOf1Heading1"
@@ -28964,6 +29476,41 @@
             "description": "When uploading files greater than 20MB in parts, this is the current part number. Must be an integer between 1 and 1,000."
           }
         }
+      },
+      "UpdateCustomBlockDefinitionRequest": {
+        "type": "object",
+        "properties": {
+          "data_sources": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateCustomBlockDefinitionRequestDataSourcesItem"
+            },
+            "description": "Resolved data source bindings to set on the definition, replacing any prior bindings. Omit to preserve data source bindings."
+          },
+          "pages": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateCustomBlockDefinitionRequestPagesItem"
+            },
+            "description": "Replace page bindings with up to 100 key and page_id entries. Omit to preserve page bindings."
+          },
+          "is_public": {
+            "type": "boolean",
+            "description": "Whether the block may render for viewers outside the workspace, on Notion Sites and public pages. Omit to preserve."
+          }
+        }
+      },
+      "UpdateCustomBlockDefinition200Response": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateCustomBlockDefinition200ResponseOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CustomBlockDefinitionObjectResponse"
+          }
+        ]
       },
       "ListViews200Response": {
         "required": [
@@ -31190,6 +31737,25 @@
         },
         "additionalProperties": false
       },
+      "UpdateABlockRequestAnyOf1CustomBlock": {
+        "title": "Custom Block",
+        "required": [
+          "custom_block"
+        ],
+        "type": "object",
+        "properties": {
+          "custom_block": {
+            "$ref": "#/components/schemas/CustomBlockConfigurationRequest"
+          },
+          "type": {
+            "$ref": "#/components/schemas/UpdateABlockRequestAnyOf1CustomBlockType"
+          },
+          "in_trash": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "UpdateABlockRequestAnyOf1Heading1": {
         "title": "Heading 1",
         "required": [
@@ -31654,6 +32220,23 @@
         "required": [
           "type"
         ]
+      },
+      "UpdateCustomBlockDefinition200ResponseOneOf1": {
+        "required": [
+          "object",
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "object": {
+            "$ref": "#/components/schemas/UpdateCustomBlockDefinition200ResponseOneOf1Object"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
       },
       "CreateMeetingNote200ResponseOneOf1": {
         "required": [
@@ -37799,6 +38382,18 @@
         },
         "description": "Quick filters to pin in the view\u0027s filter bar. Keys are property names or IDs. Values are filter conditions (same shape as a property filter but without the property field). Each quick filter appears as a clickable pill above the view, independent of the advanced filter."
       },
+      "CustomBlockDataSourceRequestPropertyIdsByKeyProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "CustomBlockDataSourceResponsePropertyIdsByKeyProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
       "DataSourceObjectResponsePropertiesProperty": {
         "type": "object",
         "additionalProperties": {
@@ -37931,6 +38526,20 @@
         },
         "description": "Quick filters for the view\u0027s filter bar. Keys are property names or IDs. Set a key to a filter condition to add/update that quick filter. Set a key to null to remove it. Pass null for the entire field to clear all quick filters. Unmentioned quick filters are preserved."
       },
+      "CustomBlockDefinitionObjectResponseDataSourcesItemPropertyIdsByKeyProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Map of manifest property keys to collection property IDs."
+      },
+      "CustomBlockDefinitionObjectResponseBindingsDataSourcesItemPropertyIdsByKeyProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Map of manifest property keys to collection property IDs."
+      },
       "PostPageRequestProperties": {
         "type": "object",
         "additionalProperties": {
@@ -37998,6 +38607,45 @@
       "UploadFileFormDataRequestFile": {
         "type": "object",
         "description": "The raw binary file contents to upload."
+      },
+      "UpdateCustomBlockDefinitionRequestDataSourcesItem": {
+        "required": [
+          "key",
+          "data_source_id"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "Manifest data source key from \u0060worker.customBlock(...)\u0060."
+          },
+          "data_source_id": {
+            "type": "string"
+          },
+          "property_ids_by_key": {
+            "$ref": "#/components/schemas/UpdateCustomBlockDefinitionRequestDataSourcesItemPropertyIdsByKey"
+          }
+        }
+      },
+      "UpdateCustomBlockDefinitionRequestPagesItem": {
+        "required": [
+          "key",
+          "page_id"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "page_id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
       },
       "CreateMeetingNoteRequestOptions": {
         "type": "object",
@@ -42448,6 +43096,14 @@
         "type": "object",
         "description": "A property filter condition. Same shape as a property filter but without the \u0022property\u0022 field. For example: { \u0022select\u0022: { \u0022equals\u0022: \u0022High\u0022 } }. An empty object means the quick filter has no criteria yet."
       },
+      "UpdateCustomBlockDefinitionRequestDataSourcesItemPropertyIdsByKey": {
+        "type": "object",
+        "additionalProperties": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "description": "Map of manifest property keys to collection property IDs."
+      },
       "QueryMeetingNotes200ResponseResultsItemMeetingNotes": {
         "required": [
           "is_full_page"
@@ -45883,6 +46539,58 @@
           ]
         }
       },
+      "CustomBlockType": {
+        "enum": [
+          "custom_block"
+        ],
+        "type": "string",
+        "x-client-original-const": "custom_block",
+        "x-ms-enum": {
+          "name": "CustomBlockType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "custom_block",
+              "name": "CustomBlock"
+            }
+          ]
+        }
+      },
+      "CustomBlockBlockObjectResponseObject": {
+        "enum": [
+          "block"
+        ],
+        "type": "string",
+        "x-client-original-const": "block",
+        "x-ms-enum": {
+          "name": "CustomBlockBlockObjectResponseObject",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "block",
+              "name": "Block"
+            }
+          ]
+        }
+      },
+      "CustomBlockDefinitionObject": {
+        "enum": [
+          "custom_block_definition"
+        ],
+        "type": "string",
+        "description": "The type of object, always \u0027custom_block_definition\u0027.",
+        "x-client-original-const": "custom_block_definition",
+        "x-ms-enum": {
+          "name": "CustomBlockDefinitionObject",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "custom_block_definition",
+              "name": "CustomBlockDefinition"
+            }
+          ]
+        }
+      },
       "CustomEmojiType": {
         "enum": [
           "custom_emoji"
@@ -45915,6 +46623,40 @@
             {
               "value": "custom_emoji",
               "name": "CustomEmoji"
+            }
+          ]
+        }
+      },
+      "CustomPageType": {
+        "enum": [
+          "custom_page"
+        ],
+        "type": "string",
+        "x-client-original-const": "custom_page",
+        "x-ms-enum": {
+          "name": "CustomPageType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "custom_page",
+              "name": "CustomPage"
+            }
+          ]
+        }
+      },
+      "CustomPageBlockObjectResponseObject": {
+        "enum": [
+          "block"
+        ],
+        "type": "string",
+        "x-client-original-const": "block",
+        "x-ms-enum": {
+          "name": "CustomPageBlockObjectResponseObject",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "block",
+              "name": "Block"
             }
           ]
         }
@@ -53985,6 +54727,40 @@
           ]
         }
       },
+      "BlockObjectRequestCustomBlockType": {
+        "enum": [
+          "custom_block"
+        ],
+        "type": "string",
+        "x-client-original-const": "custom_block",
+        "x-ms-enum": {
+          "name": "BlockObjectRequestCustomBlockType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "custom_block",
+              "name": "CustomBlock"
+            }
+          ]
+        }
+      },
+      "BlockObjectRequestCustomBlockObject": {
+        "enum": [
+          "block"
+        ],
+        "type": "string",
+        "x-client-original-const": "block",
+        "x-ms-enum": {
+          "name": "BlockObjectRequestCustomBlockObject",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "block",
+              "name": "Block"
+            }
+          ]
+        }
+      },
       "BlockObjectRequestTableType": {
         "enum": [
           "table"
@@ -55039,6 +55815,40 @@
           ]
         }
       },
+      "BlockObjectRequestWithoutChildrenCustomBlockType": {
+        "enum": [
+          "custom_block"
+        ],
+        "type": "string",
+        "x-client-original-const": "custom_block",
+        "x-ms-enum": {
+          "name": "BlockObjectRequestWithoutChildrenCustomBlockType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "custom_block",
+              "name": "CustomBlock"
+            }
+          ]
+        }
+      },
+      "BlockObjectRequestWithoutChildrenCustomBlockObject": {
+        "enum": [
+          "block"
+        ],
+        "type": "string",
+        "x-client-original-const": "block",
+        "x-ms-enum": {
+          "name": "BlockObjectRequestWithoutChildrenCustomBlockObject",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "block",
+              "name": "Block"
+            }
+          ]
+        }
+      },
       "BlockObjectRequestWithoutChildrenHeading1Type": {
         "enum": [
           "heading_1"
@@ -55982,6 +56792,40 @@
         "x-client-original-const": "block",
         "x-ms-enum": {
           "name": "BlockObjectWithSingleLevelOfChildrenRequestTableRowObject",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "block",
+              "name": "Block"
+            }
+          ]
+        }
+      },
+      "BlockObjectWithSingleLevelOfChildrenRequestCustomBlockType": {
+        "enum": [
+          "custom_block"
+        ],
+        "type": "string",
+        "x-client-original-const": "custom_block",
+        "x-ms-enum": {
+          "name": "BlockObjectWithSingleLevelOfChildrenRequestCustomBlockType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "custom_block",
+              "name": "CustomBlock"
+            }
+          ]
+        }
+      },
+      "BlockObjectWithSingleLevelOfChildrenRequestCustomBlockObject": {
+        "enum": [
+          "block"
+        ],
+        "type": "string",
+        "x-client-original-const": "block",
+        "x-ms-enum": {
+          "name": "BlockObjectWithSingleLevelOfChildrenRequestCustomBlockObject",
           "modelAsString": false,
           "values": [
             {
@@ -63316,6 +64160,23 @@
           ]
         }
       },
+      "UpdateABlockRequestAnyOf1CustomBlockType": {
+        "enum": [
+          "custom_block"
+        ],
+        "type": "string",
+        "x-client-original-const": "custom_block",
+        "x-ms-enum": {
+          "name": "UpdateABlockRequestAnyOf1CustomBlockType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "custom_block",
+              "name": "CustomBlock"
+            }
+          ]
+        }
+      },
       "UpdateABlockRequestAnyOf1Heading1Type": {
         "enum": [
           "heading_1"
@@ -63567,6 +64428,24 @@
             {
               "value": "column",
               "name": "Column"
+            }
+          ]
+        }
+      },
+      "UpdateCustomBlockDefinition200ResponseOneOf1Object": {
+        "enum": [
+          "custom_block_definition"
+        ],
+        "type": "string",
+        "description": "The type of object, always \u0027custom_block_definition\u0027.",
+        "x-client-original-const": "custom_block_definition",
+        "x-ms-enum": {
+          "name": "UpdateCustomBlockDefinition200ResponseOneOf1Object",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "custom_block_definition",
+              "name": "CustomBlockDefinition"
             }
           ]
         }
@@ -77898,6 +78777,130 @@
           }
         ]
       },
+      "BlockObjectResponseCustomBlockBlockObjectResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BlockObjectResponse"
+          },
+          {
+            "title": "Custom Block",
+            "required": [
+              "type",
+              "custom_block",
+              "parent",
+              "object",
+              "id",
+              "created_time",
+              "created_by",
+              "last_edited_time",
+              "last_edited_by",
+              "has_children",
+              "in_trash"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/CustomBlockType"
+              },
+              "custom_block": {
+                "$ref": "#/components/schemas/CustomBlockInstanceResponse"
+              },
+              "parent": {
+                "$ref": "#/components/schemas/ParentForBlockBasedObjectResponse"
+              },
+              "object": {
+                "$ref": "#/components/schemas/CustomBlockBlockObjectResponseObject"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_by": {
+                "$ref": "#/components/schemas/PartialUserObjectResponse"
+              },
+              "last_edited_time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "last_edited_by": {
+                "$ref": "#/components/schemas/PartialUserObjectResponse"
+              },
+              "has_children": {
+                "type": "boolean"
+              },
+              "in_trash": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      },
+      "BlockObjectResponseCustomPageBlockObjectResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BlockObjectResponse"
+          },
+          {
+            "title": "Custom Page",
+            "required": [
+              "type",
+              "custom_page",
+              "parent",
+              "object",
+              "id",
+              "created_time",
+              "created_by",
+              "last_edited_time",
+              "last_edited_by",
+              "has_children",
+              "in_trash"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/CustomPageType"
+              },
+              "custom_page": {
+                "$ref": "#/components/schemas/CustomBlockInstanceResponse"
+              },
+              "parent": {
+                "$ref": "#/components/schemas/ParentForBlockBasedObjectResponse"
+              },
+              "object": {
+                "$ref": "#/components/schemas/CustomPageBlockObjectResponseObject"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "created_time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_by": {
+                "$ref": "#/components/schemas/PartialUserObjectResponse"
+              },
+              "last_edited_time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "last_edited_by": {
+                "$ref": "#/components/schemas/PartialUserObjectResponse"
+              },
+              "has_children": {
+                "type": "boolean"
+              },
+              "in_trash": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      },
       "BlockObjectResponseEmbedBlockObjectResponse": {
         "allOf": [
           {
@@ -84982,7 +85985,7 @@
               },
               "id": {
                 "type": "string",
-                "description": "A public model ID, such as \u0060claude-sonnet-5\u0060. It must currently be available to the caller in this workspace."
+                "description": "A public model ID, such as \u0060claude-sonnet-5-5\u0060. It must currently be available to the caller in this workspace."
               }
             },
             "additionalProperties": false
@@ -90603,6 +91606,10 @@
       "description": "Custom emoji endpoints"
     },
     {
+      "name": "Custom block definitions",
+      "description": "Custom block definition endpoints"
+    },
+    {
       "name": "Meeting notes",
       "description": "Meeting notes endpoints"
     }
@@ -92785,6 +93792,116 @@
         },
         "created_time": {
           "$ref": "#/components/schemas/EmptyObject"
+        }
+      }
+    },
+    "CustomBlockBlockObjectResponse": {
+      "title": "Custom Block",
+      "required": [
+        "type",
+        "custom_block",
+        "parent",
+        "object",
+        "id",
+        "created_time",
+        "created_by",
+        "last_edited_time",
+        "last_edited_by",
+        "has_children",
+        "in_trash"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/CustomBlockType"
+        },
+        "custom_block": {
+          "$ref": "#/components/schemas/CustomBlockInstanceResponse"
+        },
+        "parent": {
+          "$ref": "#/components/schemas/ParentForBlockBasedObjectResponse"
+        },
+        "object": {
+          "$ref": "#/components/schemas/CustomBlockBlockObjectResponseObject"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "created_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "$ref": "#/components/schemas/PartialUserObjectResponse"
+        },
+        "last_edited_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_edited_by": {
+          "$ref": "#/components/schemas/PartialUserObjectResponse"
+        },
+        "has_children": {
+          "type": "boolean"
+        },
+        "in_trash": {
+          "type": "boolean"
+        }
+      }
+    },
+    "CustomPageBlockObjectResponse": {
+      "title": "Custom Page",
+      "required": [
+        "type",
+        "custom_page",
+        "parent",
+        "object",
+        "id",
+        "created_time",
+        "created_by",
+        "last_edited_time",
+        "last_edited_by",
+        "has_children",
+        "in_trash"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/CustomPageType"
+        },
+        "custom_page": {
+          "$ref": "#/components/schemas/CustomBlockInstanceResponse"
+        },
+        "parent": {
+          "$ref": "#/components/schemas/ParentForBlockBasedObjectResponse"
+        },
+        "object": {
+          "$ref": "#/components/schemas/CustomPageBlockObjectResponseObject"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "created_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "$ref": "#/components/schemas/PartialUserObjectResponse"
+        },
+        "last_edited_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_edited_by": {
+          "$ref": "#/components/schemas/PartialUserObjectResponse"
+        },
+        "has_children": {
+          "type": "boolean"
+        },
+        "in_trash": {
+          "type": "boolean"
         }
       }
     },
@@ -99363,6 +100480,18 @@
       },
       "description": "Quick filters to pin in the view\u0027s filter bar. Keys are property names or IDs. Values are filter conditions (same shape as a property filter but without the property field). Each quick filter appears as a clickable pill above the view, independent of the advanced filter."
     },
+    "CustomBlockDataSourceRequestPropertyIdsByKey": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "CustomBlockDataSourceResponsePropertyIdsByKey": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
     "DataSourceObjectResponseProperties": {
       "type": "object",
       "additionalProperties": {
@@ -99416,6 +100545,20 @@
         "$ref": "#/components/schemas/UpdateViewRequestQuickFiltersAdditionalProperties"
       },
       "description": "Quick filters for the view\u0027s filter bar. Keys are property names or IDs. Set a key to a filter condition to add/update that quick filter. Set a key to null to remove it. Pass null for the entire field to clear all quick filters. Unmentioned quick filters are preserved."
+    },
+    "CustomBlockDefinitionObjectResponseDataSourcesItemPropertyIdsByKey": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Map of manifest property keys to collection property IDs."
+    },
+    "CustomBlockDefinitionObjectResponseBindingsDataSourcesItemPropertyIdsByKey": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Map of manifest property keys to collection property IDs."
     },
     "PostPage200Response": {
       "anyOf": [
@@ -100778,7 +101921,7 @@
         },
         "id": {
           "type": "string",
-          "description": "A public model ID, such as \u0060claude-sonnet-5\u0060. It must currently be available to the caller in this workspace."
+          "description": "A public model ID, such as \u0060claude-sonnet-5-5\u0060. It must currently be available to the caller in this workspace."
         }
       },
       "additionalProperties": false

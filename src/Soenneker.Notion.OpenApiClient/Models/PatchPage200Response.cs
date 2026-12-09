@@ -36,6 +36,14 @@ namespace Soenneker.Notion.OpenApiClient.Models
 #endif
         /// <summary>Date and time when this page was created.</summary>
         public DateTimeOffset? CreatedTime { get; set; }
+        /// <summary>The custom_page property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationResponse? CustomPage { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationResponse CustomPage { get; set; }
+#endif
         /// <summary>Page icon.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -173,10 +181,11 @@ namespace Soenneker.Notion.OpenApiClient.Models
                 
                 
                 
+                
             }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8255(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8849(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8404(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8999(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? (bool?)null : (bool?)false;
@@ -185,6 +194,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
             bool? matchesUnionBranch5 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? (bool?)null : (bool?)false;
             bool? matchesUnionBranch6 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? (bool?)null : (bool?)false;
             bool? matchesUnionBranch7 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? (bool?)null : (bool?)false;
+            bool? matchesUnionBranch8 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? (bool?)null : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
@@ -194,16 +204,18 @@ namespace Soenneker.Notion.OpenApiClient.Models
             if (matchesUnionBranch5 != false) matchingUnionBranches++;
             if (matchesUnionBranch6 != false) matchingUnionBranches++;
             if (matchesUnionBranch7 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.Cover == null && result.CreatedBy == null && result.CreatedTime == null && result.Icon == null && result.Id == null && result.InTrash == null && result.IsArchived == null && result.IsLocked == null && result.LastEditedBy == null && result.LastEditedTime == null && result.Object == null && result.PageObjectResponse == null && result.Parent == null && result.PartialPageObjectResponse == null && result.Properties == null && result.PublicUrl == null && result.Url == null;
+            if (matchesUnionBranch8 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.Cover == null && result.CreatedBy == null && result.CreatedTime == null && result.CustomPage == null && result.Icon == null && result.Id == null && result.InTrash == null && result.IsArchived == null && result.IsLocked == null && result.LastEditedBy == null && result.LastEditedTime == null && result.Object == null && result.PageObjectResponse == null && result.Parent == null && result.PartialPageObjectResponse == null && result.Properties == null && result.PublicUrl == null && result.Url == null;
             if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.PageObjectResponse = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.PageObjectResponse(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.PartialPageObjectResponse = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.PartialPageObjectResponse(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.Cover = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.PageCoverResponse(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.CreatedBy = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.PartialUserObjectResponse(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.Icon = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.PageIconResponse(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.LastEditedBy = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.PartialUserObjectResponse(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch6 == true && matchingUnionBranches == 1) result.Parent = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.ParentForBlockBasedObjectResponse(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch7 == true && matchingUnionBranches == 1) result.Properties = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.PageObjectResponsePropertiesProperty(), parseNode);
-            if (result.Cover == null && result.CreatedBy == null && result.CreatedTime == null && result.Icon == null && result.Id == null && result.InTrash == null && result.IsArchived == null && result.IsLocked == null && result.LastEditedBy == null && result.LastEditedTime == null && result.Object == null && result.PageObjectResponse == null && result.Parent == null && result.PartialPageObjectResponse == null && result.Properties == null && result.PublicUrl == null && result.Url == null) result.UnrecognizedValue = unionPayload;
+            if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.CustomPage = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationResponse(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.Icon = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.PageIconResponse(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch6 == true && matchingUnionBranches == 1) result.LastEditedBy = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.PartialUserObjectResponse(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch7 == true && matchingUnionBranches == 1) result.Parent = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.ParentForBlockBasedObjectResponse(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch8 == true && matchingUnionBranches == 1) result.Properties = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.PageObjectResponsePropertiesProperty(), parseNode);
+            if (result.Cover == null && result.CreatedBy == null && result.CreatedTime == null && result.CustomPage == null && result.Icon == null && result.Id == null && result.InTrash == null && result.IsArchived == null && result.IsLocked == null && result.LastEditedBy == null && result.LastEditedTime == null && result.Object == null && result.PageObjectResponse == null && result.Parent == null && result.PartialPageObjectResponse == null && result.Properties == null && result.PublicUrl == null && result.Url == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -214,9 +226,9 @@ return result;
         {
             if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
 
-            if(Cover != null || CreatedBy != null || Icon != null || LastEditedBy != null || PageObjectResponse != null || Parent != null || PartialPageObjectResponse != null || Properties != null)
+            if(Cover != null || CreatedBy != null || CustomPage != null || Icon != null || LastEditedBy != null || PageObjectResponse != null || Parent != null || PartialPageObjectResponse != null || Properties != null)
             {
-                return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(Cover, CreatedBy, Icon, LastEditedBy, PageObjectResponse, Parent, PartialPageObjectResponse, Properties);
+                return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(Cover, CreatedBy, CustomPage, Icon, LastEditedBy, PageObjectResponse, Parent, PartialPageObjectResponse, Properties);
             }
             return new Dictionary<string, Action<IParseNode>>();
         }
@@ -227,11 +239,12 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (Cover == null && CreatedBy == null && CreatedTime == null && Icon == null && Id == null && InTrash == null && IsArchived == null && IsLocked == null && LastEditedBy == null && LastEditedTime == null && Object == null && PageObjectResponse == null && Parent == null && PartialPageObjectResponse == null && Properties == null && PublicUrl == null && Url == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (Cover == null && CreatedBy == null && CreatedTime == null && CustomPage == null && Icon == null && Id == null && InTrash == null && IsArchived == null && IsLocked == null && LastEditedBy == null && LastEditedTime == null && Object == null && PageObjectResponse == null && Parent == null && PartialPageObjectResponse == null && Properties == null && PublicUrl == null && Url == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
             if (Cover != null) selectedUnionBranches++;
             if (CreatedBy != null) selectedUnionBranches++;
             if (CreatedTime != null) selectedUnionBranches++;
+            if (CustomPage != null) selectedUnionBranches++;
             if (Icon != null) selectedUnionBranches++;
             if (Id != null) selectedUnionBranches++;
             if (InTrash != null) selectedUnionBranches++;
@@ -248,6 +261,7 @@ return result;
             if (Url != null) selectedUnionBranches++;
             if (Cover != null && selectedUnionBranches == 1) { if (Cover is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, Cover); return; }
             if (CreatedBy != null && selectedUnionBranches == 1) { if (CreatedBy is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CreatedBy); return; }
+            if (CustomPage != null && selectedUnionBranches == 1) { if (CustomPage is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CustomPage); return; }
             if (Icon != null && selectedUnionBranches == 1) { if (Icon is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, Icon); return; }
             if (LastEditedBy != null && selectedUnionBranches == 1) { if (LastEditedBy is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, LastEditedBy); return; }
             if (PageObjectResponse != null && selectedUnionBranches == 1) { if (PageObjectResponse is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, PageObjectResponse); return; }
@@ -293,7 +307,7 @@ return result;
                 writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.PageObject>(null, Object);
             }
             else {
-                writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PageCoverResponse>(null, Cover, CreatedBy, Icon, LastEditedBy, PageObjectResponse, Parent, PartialPageObjectResponse, Properties);
+                writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PageCoverResponse>(null, Cover, CreatedBy, CustomPage, Icon, LastEditedBy, PageObjectResponse, Parent, PartialPageObjectResponse, Properties);
             }
             
         }

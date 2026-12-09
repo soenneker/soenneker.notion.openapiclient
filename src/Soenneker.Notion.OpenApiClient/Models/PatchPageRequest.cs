@@ -19,6 +19,8 @@ namespace Soenneker.Notion.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("cover") is null) { _explicitNullValueCover = default!; _explicitNullProperties?.Remove("cover"); }
             else if (parseNode.GetChildNode("cover") is { } nullNodeCover && nullNodeCover.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Cover = null;
+            if (parseNode.GetChildNode("custom_page") is null) { _explicitNullValueCustomPage = default!; _explicitNullProperties?.Remove("custom_page"); }
+            else if (parseNode.GetChildNode("custom_page") is { } nullNodeCustomPage && nullNodeCustomPage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomPage = null;
             if (parseNode.GetChildNode("erase_content") is null) { _explicitNullValueEraseContent = default!; _explicitNullProperties?.Remove("erase_content"); }
             else if (parseNode.GetChildNode("erase_content") is { } nullNodeEraseContent && nullNodeEraseContent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EraseContent = null;
             if (parseNode.GetChildNode("icon") is null) { _explicitNullValueIcon = default!; _explicitNullProperties?.Remove("icon"); }
@@ -46,6 +48,16 @@ namespace Soenneker.Notion.OpenApiClient.Models
 #else
         public global::Soenneker.Notion.OpenApiClient.Models.PageCoverRequest Cover { get => _explicitNullValueCover; set { _explicitNullValueCover = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cover"); else _explicitNullProperties?.Remove("cover"); } }
         private global::Soenneker.Notion.OpenApiClient.Models.PageCoverRequest _explicitNullValueCover = default!;
+#endif
+        /// <summary>The custom_page property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationRequest? CustomPage { get => _explicitNullValueCustomPage; set { _explicitNullValueCustomPage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_page"); else _explicitNullProperties?.Remove("custom_page"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationRequest? _explicitNullValueCustomPage = default!;
+#nullable restore
+#else
+        public global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationRequest CustomPage { get => _explicitNullValueCustomPage; set { _explicitNullValueCustomPage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_page"); else _explicitNullProperties?.Remove("custom_page"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationRequest _explicitNullValueCustomPage = default!;
 #endif
         /// <summary>Whether to erase all existing content from the page. When used with a template, the template content replaces the existing content. When used without a template, simply clears the page content.</summary>
         public bool? EraseContent { get => _explicitNullValueEraseContent; set { _explicitNullValueEraseContent = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("erase_content"); else _explicitNullProperties?.Remove("erase_content"); } }
@@ -115,9 +127,10 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "cover", n => { Cover = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PageCoverRequest>(global::Soenneker.Notion.OpenApiClient.Models.PageCoverRequest.CreateFromDiscriminatorValue); } },
+                { "custom_page", n => { CustomPage = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationRequest>(global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationRequest.CreateFromDiscriminatorValue); } },
                 { "erase_content", n => { EraseContent = n.GetBoolValue(); } },
                 { "icon", n => { Icon = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PageIconRequest>(global::Soenneker.Notion.OpenApiClient.Models.PageIconRequest.CreateFromDiscriminatorValue); } },
                 { "in_trash", n => { InTrash = n.GetBoolValue(); } },
@@ -136,6 +149,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PageCoverRequest>("cover", Cover);
+            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.CustomBlockConfigurationRequest>("custom_page", CustomPage);
             writer.WriteBoolValue("erase_content", EraseContent);
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.PageIconRequest>("icon", Icon);
             writer.WriteBoolValue("in_trash", InTrash);

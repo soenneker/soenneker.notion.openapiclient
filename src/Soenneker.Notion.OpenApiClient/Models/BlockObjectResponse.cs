@@ -61,6 +61,8 @@ namespace Soenneker.Notion.OpenApiClient.Models
                 "code" => new global::Soenneker.Notion.OpenApiClient.Models.BlockObjectResponseCodeBlockObjectResponse(),
                 "column" => new global::Soenneker.Notion.OpenApiClient.Models.BlockObjectResponseColumnBlockObjectResponse(),
                 "column_list" => new global::Soenneker.Notion.OpenApiClient.Models.BlockObjectResponseColumnListBlockObjectResponse(),
+                "custom_block" => new global::Soenneker.Notion.OpenApiClient.Models.BlockObjectResponseCustomBlockBlockObjectResponse(),
+                "custom_page" => new global::Soenneker.Notion.OpenApiClient.Models.BlockObjectResponseCustomPageBlockObjectResponse(),
                 "divider" => new global::Soenneker.Notion.OpenApiClient.Models.BlockObjectResponseDividerBlockObjectResponse(),
                 "embed" => new global::Soenneker.Notion.OpenApiClient.Models.BlockObjectResponseEmbedBlockObjectResponse(),
                 "equation" => new global::Soenneker.Notion.OpenApiClient.Models.BlockObjectResponseEquationBlockObjectResponse(),
