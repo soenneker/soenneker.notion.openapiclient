@@ -15132,7 +15132,7 @@
             "$ref": "#/components/schemas/PeoplePropertyItemObjectResponseType"
           },
           "people": {
-            "$ref": "#/components/schemas/CreatedByPropertyItemObjectResponseCreatedBy"
+            "$ref": "#/components/schemas/PeoplePropertyItemObjectResponsePeople"
           },
           "object": {
             "$ref": "#/components/schemas/PeoplePropertyItemObjectResponseObject"
@@ -21960,6 +21960,23 @@
             "x-client-inline-scalar": true
           }
         }
+      },
+      "PeoplePropertyItemObjectResponsePeople": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PartialUserObjectResponse"
+              },
+              {
+                "$ref": "#/components/schemas/UserObjectResponse"
+              }
+            ]
+          },
+          {
+            "$ref": "#/components/schemas/GroupObjectResponse"
+          }
+        ]
       },
       "PlaceSimplePropertyValueResponsePlace": {
         "required": [
@@ -81803,7 +81820,7 @@
                 "$ref": "#/components/schemas/PeoplePropertyItemObjectResponseType"
               },
               "people": {
-                "$ref": "#/components/schemas/CreatedByPropertyItemObjectResponseCreatedBy"
+                "$ref": "#/components/schemas/PeoplePropertyItemObjectResponsePeople"
               },
               "object": {
                 "$ref": "#/components/schemas/PeoplePropertyItemObjectResponseObject"
@@ -98965,16 +98982,6 @@
           "$ref": "#/components/schemas/PageUnlockedWebhookPayloadAllOf2Data"
         }
       }
-    },
-    "PeoplePropertyItemObjectResponsePeople": {
-      "anyOf": [
-        {
-          "$ref": "#/components/schemas/PartialUserObjectResponse"
-        },
-        {
-          "$ref": "#/components/schemas/UserObjectResponse"
-        }
-      ]
     },
     "PublicApiCommonErrorResponseAdditionalDataAdditionalProperties": {
       "oneOf": [
