@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Notion.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf1"/>, <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf2"/>, <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf3"/>, <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf4"/>, <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5"/>, <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf6"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5"/>, <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf6"/>, <see cref="global::Soenneker.Notion.OpenApiClient.Models.SessionEventIdFilter"/>, <see cref="global::Soenneker.Notion.OpenApiClient.Models.SessionEventSequenceFilter"/>, <see cref="global::Soenneker.Notion.OpenApiClient.Models.SessionEventTimestampFilter"/>, <see cref="global::Soenneker.Notion.OpenApiClient.Models.SessionEventTypeFilter"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class QuerySessionEventsRequestFilter : IComposedTypeWrapper, IParsable
@@ -18,38 +18,6 @@ namespace Soenneker.Notion.OpenApiClient.Models
         public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
         public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf1? QuerySessionEventsRequestFilterOneOf1 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf1 QuerySessionEventsRequestFilterOneOf1 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf2? QuerySessionEventsRequestFilterOneOf2 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf2 QuerySessionEventsRequestFilterOneOf2 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf3"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf3? QuerySessionEventsRequestFilterOneOf3 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf3 QuerySessionEventsRequestFilterOneOf3 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf4"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf4? QuerySessionEventsRequestFilterOneOf4 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf4 QuerySessionEventsRequestFilterOneOf4 { get; set; }
-#endif
         /// <summary>Composed type representation for type <see cref="global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -66,6 +34,38 @@ namespace Soenneker.Notion.OpenApiClient.Models
 #else
         public global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf6 QuerySessionEventsRequestFilterOneOf6 { get; set; }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Notion.OpenApiClient.Models.SessionEventIdFilter"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Notion.OpenApiClient.Models.SessionEventIdFilter? SessionEventIdFilter { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Notion.OpenApiClient.Models.SessionEventIdFilter SessionEventIdFilter { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Notion.OpenApiClient.Models.SessionEventSequenceFilter"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Notion.OpenApiClient.Models.SessionEventSequenceFilter? SessionEventSequenceFilter { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Notion.OpenApiClient.Models.SessionEventSequenceFilter SessionEventSequenceFilter { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Notion.OpenApiClient.Models.SessionEventTimestampFilter"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Notion.OpenApiClient.Models.SessionEventTimestampFilter? SessionEventTimestampFilter { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Notion.OpenApiClient.Models.SessionEventTimestampFilter SessionEventTimestampFilter { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Notion.OpenApiClient.Models.SessionEventTypeFilter"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Notion.OpenApiClient.Models.SessionEventTypeFilter? SessionEventTypeFilter { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Notion.OpenApiClient.Models.SessionEventTypeFilter SessionEventTypeFilter { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -76,23 +76,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
             var result = new global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilter();
-            if("QuerySessionEventsRequestFilterOneOf1".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("QuerySessionEventsRequestFilterOneOf2".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("QuerySessionEventsRequestFilterOneOf3".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("QuerySessionEventsRequestFilterOneOf4".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("QuerySessionEventsRequestFilterOneOf5".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            if("QuerySessionEventsRequestFilterOneOf5".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
                 
             }
@@ -100,9 +84,25 @@ namespace Soenneker.Notion.OpenApiClient.Models
             {
                 
             }
+            else if("SessionEventIdFilter".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("SessionEventSequenceFilter".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("SessionEventTimestampFilter".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("SessionEventTypeFilter".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema12693(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema12700(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema12725(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema12735(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema12746(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema13246(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema12176(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema12276(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema12252(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema12262(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema10740(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema10744(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
@@ -116,14 +116,14 @@ namespace Soenneker.Notion.OpenApiClient.Models
             if (matchesUnionBranch3 != false) matchingUnionBranches++;
             if (matchesUnionBranch4 != false) matchingUnionBranches++;
             if (matchesUnionBranch5 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.QuerySessionEventsRequestFilterOneOf1 == null && result.QuerySessionEventsRequestFilterOneOf2 == null && result.QuerySessionEventsRequestFilterOneOf3 == null && result.QuerySessionEventsRequestFilterOneOf4 == null && result.QuerySessionEventsRequestFilterOneOf5 == null && result.QuerySessionEventsRequestFilterOneOf6 == null;
-            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.QuerySessionEventsRequestFilterOneOf1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf1(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.QuerySessionEventsRequestFilterOneOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf2(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.QuerySessionEventsRequestFilterOneOf3 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf3(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.QuerySessionEventsRequestFilterOneOf4 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf4(), parseNode);
+            bool noSelectedUnionBranch = result.QuerySessionEventsRequestFilterOneOf5 == null && result.QuerySessionEventsRequestFilterOneOf6 == null && result.SessionEventIdFilter == null && result.SessionEventSequenceFilter == null && result.SessionEventTimestampFilter == null && result.SessionEventTypeFilter == null;
+            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.SessionEventIdFilter = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.SessionEventIdFilter(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.SessionEventTypeFilter = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.SessionEventTypeFilter(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.SessionEventSequenceFilter = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.SessionEventSequenceFilter(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.SessionEventTimestampFilter = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.SessionEventTimestampFilter(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.QuerySessionEventsRequestFilterOneOf5 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.QuerySessionEventsRequestFilterOneOf6 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf6(), parseNode);
-            if (result.QuerySessionEventsRequestFilterOneOf1 == null && result.QuerySessionEventsRequestFilterOneOf2 == null && result.QuerySessionEventsRequestFilterOneOf3 == null && result.QuerySessionEventsRequestFilterOneOf4 == null && result.QuerySessionEventsRequestFilterOneOf5 == null && result.QuerySessionEventsRequestFilterOneOf6 == null) result.UnrecognizedValue = unionPayload;
+            if (result.QuerySessionEventsRequestFilterOneOf5 == null && result.QuerySessionEventsRequestFilterOneOf6 == null && result.SessionEventIdFilter == null && result.SessionEventSequenceFilter == null && result.SessionEventTimestampFilter == null && result.SessionEventTypeFilter == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -134,29 +134,29 @@ return result;
         {
             if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
 
-            if(QuerySessionEventsRequestFilterOneOf1 != null)
-            {
-                return QuerySessionEventsRequestFilterOneOf1.GetFieldDeserializers();
-            }
-            else if(QuerySessionEventsRequestFilterOneOf2 != null)
-            {
-                return QuerySessionEventsRequestFilterOneOf2.GetFieldDeserializers();
-            }
-            else if(QuerySessionEventsRequestFilterOneOf3 != null)
-            {
-                return QuerySessionEventsRequestFilterOneOf3.GetFieldDeserializers();
-            }
-            else if(QuerySessionEventsRequestFilterOneOf4 != null)
-            {
-                return QuerySessionEventsRequestFilterOneOf4.GetFieldDeserializers();
-            }
-            else if(QuerySessionEventsRequestFilterOneOf5 != null)
+            if(QuerySessionEventsRequestFilterOneOf5 != null)
             {
                 return QuerySessionEventsRequestFilterOneOf5.GetFieldDeserializers();
             }
             else if(QuerySessionEventsRequestFilterOneOf6 != null)
             {
                 return QuerySessionEventsRequestFilterOneOf6.GetFieldDeserializers();
+            }
+            else if(SessionEventIdFilter != null)
+            {
+                return SessionEventIdFilter.GetFieldDeserializers();
+            }
+            else if(SessionEventSequenceFilter != null)
+            {
+                return SessionEventSequenceFilter.GetFieldDeserializers();
+            }
+            else if(SessionEventTimestampFilter != null)
+            {
+                return SessionEventTimestampFilter.GetFieldDeserializers();
+            }
+            else if(SessionEventTypeFilter != null)
+            {
+                return SessionEventTypeFilter.GetFieldDeserializers();
             }
             return new Dictionary<string, Action<IParseNode>>();
         }
@@ -167,43 +167,23 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (QuerySessionEventsRequestFilterOneOf1 == null && QuerySessionEventsRequestFilterOneOf2 == null && QuerySessionEventsRequestFilterOneOf3 == null && QuerySessionEventsRequestFilterOneOf4 == null && QuerySessionEventsRequestFilterOneOf5 == null && QuerySessionEventsRequestFilterOneOf6 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (QuerySessionEventsRequestFilterOneOf5 == null && QuerySessionEventsRequestFilterOneOf6 == null && SessionEventIdFilter == null && SessionEventSequenceFilter == null && SessionEventTimestampFilter == null && SessionEventTypeFilter == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
-            if (QuerySessionEventsRequestFilterOneOf1 != null) selectedUnionBranches++;
-            if (QuerySessionEventsRequestFilterOneOf2 != null) selectedUnionBranches++;
-            if (QuerySessionEventsRequestFilterOneOf3 != null) selectedUnionBranches++;
-            if (QuerySessionEventsRequestFilterOneOf4 != null) selectedUnionBranches++;
             if (QuerySessionEventsRequestFilterOneOf5 != null) selectedUnionBranches++;
             if (QuerySessionEventsRequestFilterOneOf6 != null) selectedUnionBranches++;
-            if (QuerySessionEventsRequestFilterOneOf1 != null && selectedUnionBranches == 1) { if (QuerySessionEventsRequestFilterOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, QuerySessionEventsRequestFilterOneOf1); return; }
-            if (QuerySessionEventsRequestFilterOneOf2 != null && selectedUnionBranches == 1) { if (QuerySessionEventsRequestFilterOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, QuerySessionEventsRequestFilterOneOf2); return; }
-            if (QuerySessionEventsRequestFilterOneOf3 != null && selectedUnionBranches == 1) { if (QuerySessionEventsRequestFilterOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, QuerySessionEventsRequestFilterOneOf3); return; }
-            if (QuerySessionEventsRequestFilterOneOf4 != null && selectedUnionBranches == 1) { if (QuerySessionEventsRequestFilterOneOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, QuerySessionEventsRequestFilterOneOf4); return; }
+            if (SessionEventIdFilter != null) selectedUnionBranches++;
+            if (SessionEventSequenceFilter != null) selectedUnionBranches++;
+            if (SessionEventTimestampFilter != null) selectedUnionBranches++;
+            if (SessionEventTypeFilter != null) selectedUnionBranches++;
             if (QuerySessionEventsRequestFilterOneOf5 != null && selectedUnionBranches == 1) { if (QuerySessionEventsRequestFilterOneOf5 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, QuerySessionEventsRequestFilterOneOf5); return; }
             if (QuerySessionEventsRequestFilterOneOf6 != null && selectedUnionBranches == 1) { if (QuerySessionEventsRequestFilterOneOf6 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, QuerySessionEventsRequestFilterOneOf6); return; }
+            if (SessionEventIdFilter != null && selectedUnionBranches == 1) { if (SessionEventIdFilter is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SessionEventIdFilter); return; }
+            if (SessionEventSequenceFilter != null && selectedUnionBranches == 1) { if (SessionEventSequenceFilter is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SessionEventSequenceFilter); return; }
+            if (SessionEventTimestampFilter != null && selectedUnionBranches == 1) { if (SessionEventTimestampFilter is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SessionEventTimestampFilter); return; }
+            if (SessionEventTypeFilter != null && selectedUnionBranches == 1) { if (SessionEventTypeFilter is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SessionEventTypeFilter); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if(QuerySessionEventsRequestFilterOneOf1 != null)
-            {
-                if (QuerySessionEventsRequestFilterOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf1>(null, QuerySessionEventsRequestFilterOneOf1);
-            }
-            else if(QuerySessionEventsRequestFilterOneOf2 != null)
-            {
-                if (QuerySessionEventsRequestFilterOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf2>(null, QuerySessionEventsRequestFilterOneOf2);
-            }
-            else if(QuerySessionEventsRequestFilterOneOf3 != null)
-            {
-                if (QuerySessionEventsRequestFilterOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf3>(null, QuerySessionEventsRequestFilterOneOf3);
-            }
-            else if(QuerySessionEventsRequestFilterOneOf4 != null)
-            {
-                if (QuerySessionEventsRequestFilterOneOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf4>(null, QuerySessionEventsRequestFilterOneOf4);
-            }
-            else if(QuerySessionEventsRequestFilterOneOf5 != null)
+            if(QuerySessionEventsRequestFilterOneOf5 != null)
             {
                 if (QuerySessionEventsRequestFilterOneOf5 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
                 writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5>(null, QuerySessionEventsRequestFilterOneOf5);
@@ -212,6 +192,26 @@ return result;
             {
                 if (QuerySessionEventsRequestFilterOneOf6 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
                 writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf6>(null, QuerySessionEventsRequestFilterOneOf6);
+            }
+            else if(SessionEventIdFilter != null)
+            {
+                if (SessionEventIdFilter is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.SessionEventIdFilter>(null, SessionEventIdFilter);
+            }
+            else if(SessionEventSequenceFilter != null)
+            {
+                if (SessionEventSequenceFilter is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.SessionEventSequenceFilter>(null, SessionEventSequenceFilter);
+            }
+            else if(SessionEventTimestampFilter != null)
+            {
+                if (SessionEventTimestampFilter is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.SessionEventTimestampFilter>(null, SessionEventTimestampFilter);
+            }
+            else if(SessionEventTypeFilter != null)
+            {
+                if (SessionEventTypeFilter is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.SessionEventTypeFilter>(null, SessionEventTypeFilter);
             }
         }
     }

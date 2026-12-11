@@ -36,12 +36,12 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <summary>Filter agents by public properties, optionally combined with and/or.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public UntypedNode? Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
-        private UntypedNode? _explicitNullValueFilter = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.AgentPropertyFilter? Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.AgentPropertyFilter? _explicitNullValueFilter = default!;
 #nullable restore
 #else
-        public UntypedNode Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
-        private UntypedNode _explicitNullValueFilter = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.AgentPropertyFilter Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.AgentPropertyFilter _explicitNullValueFilter = default!;
 #endif
         /// <summary>Whether to include soft-deleted agents. Defaults to false.</summary>
         public bool? IncludeDeleted { get => _explicitNullValueIncludeDeleted; set { _explicitNullValueIncludeDeleted = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include_deleted"); else _explicitNullProperties?.Remove("include_deleted"); } }
@@ -100,7 +100,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(7)
             {
-                { "filter", n => { Filter = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
+                { "filter", n => { Filter = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.AgentPropertyFilter>(global::Soenneker.Notion.OpenApiClient.Models.AgentPropertyFilter.CreateFromDiscriminatorValue); } },
                 { "include_deleted", n => { IncludeDeleted = n.GetBoolValue(); } },
                 { "page_size", n => { PageSize = n.GetIntValue(); } },
                 { "query", n => { Query = n.GetStringValue(); } },
@@ -116,7 +116,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<UntypedNode>("filter", Filter);
+            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.AgentPropertyFilter>("filter", Filter);
             writer.WriteBoolValue("include_deleted", IncludeDeleted);
             writer.WriteIntValue("page_size", PageSize);
             writer.WriteStringValue("query", Query);

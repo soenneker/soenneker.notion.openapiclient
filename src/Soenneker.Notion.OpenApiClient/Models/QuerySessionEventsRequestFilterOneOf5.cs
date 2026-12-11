@@ -24,12 +24,12 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <summary>The and property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5AndItem>? And { get => _explicitNullValueAnd; set { _explicitNullValueAnd = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("and"); else _explicitNullProperties?.Remove("and"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5AndItem>? _explicitNullValueAnd = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.SessionEventNestedFilter>? And { get => _explicitNullValueAnd; set { _explicitNullValueAnd = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("and"); else _explicitNullProperties?.Remove("and"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.SessionEventNestedFilter>? _explicitNullValueAnd = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5AndItem> And { get => _explicitNullValueAnd; set { _explicitNullValueAnd = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("and"); else _explicitNullProperties?.Remove("and"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5AndItem> _explicitNullValueAnd = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.SessionEventNestedFilter> And { get => _explicitNullValueAnd; set { _explicitNullValueAnd = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("and"); else _explicitNullProperties?.Remove("and"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.SessionEventNestedFilter> _explicitNullValueAnd = default!;
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -49,7 +49,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "and", n => { And = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5AndItem>(global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5AndItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "and", n => { And = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.SessionEventNestedFilter>(global::Soenneker.Notion.OpenApiClient.Models.SessionEventNestedFilter.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -59,7 +59,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.QuerySessionEventsRequestFilterOneOf5AndItem>("and", And);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.SessionEventNestedFilter>("and", And);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

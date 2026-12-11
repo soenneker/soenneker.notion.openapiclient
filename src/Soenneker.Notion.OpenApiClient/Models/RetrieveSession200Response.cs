@@ -144,12 +144,12 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <summary>The required_actions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseRequiredActionsItem>? RequiredActions { get => _explicitNullValueRequiredActions; set { _explicitNullValueRequiredActions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_actions"); else _explicitNullProperties?.Remove("required_actions"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseRequiredActionsItem>? _explicitNullValueRequiredActions = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.SessionRequiredActionResponse>? RequiredActions { get => _explicitNullValueRequiredActions; set { _explicitNullValueRequiredActions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_actions"); else _explicitNullProperties?.Remove("required_actions"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.SessionRequiredActionResponse>? _explicitNullValueRequiredActions = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseRequiredActionsItem> RequiredActions { get => _explicitNullValueRequiredActions; set { _explicitNullValueRequiredActions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_actions"); else _explicitNullProperties?.Remove("required_actions"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseRequiredActionsItem> _explicitNullValueRequiredActions = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.SessionRequiredActionResponse> RequiredActions { get => _explicitNullValueRequiredActions; set { _explicitNullValueRequiredActions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_actions"); else _explicitNullProperties?.Remove("required_actions"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.SessionRequiredActionResponse> _explicitNullValueRequiredActions = default!;
 #endif
         /// <summary>The runs_completed property</summary>
         public int? RunsCompleted { get => _explicitNullValueRunsCompleted; set { _explicitNullValueRunsCompleted = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runs_completed"); else _explicitNullProperties?.Remove("runs_completed"); } }
@@ -232,7 +232,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
                 { "message_count", n => { MessageCount = n.GetIntValue(); } },
                 { "models", n => { Models = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseModels>(global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseModels.CreateFromDiscriminatorValue); } },
                 { "object", n => { Object = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseObject>(); } },
-                { "required_actions", n => { RequiredActions = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseRequiredActionsItem>(global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseRequiredActionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "required_actions", n => { RequiredActions = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.SessionRequiredActionResponse>(global::Soenneker.Notion.OpenApiClient.Models.SessionRequiredActionResponse.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "runs_completed", n => { RunsCompleted = n.GetIntValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseStatus>(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
@@ -261,7 +261,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
             writer.WriteIntValue("message_count", MessageCount);
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseModels>("models", Models);
             writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseObject>("object", Object);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseRequiredActionsItem>("required_actions", RequiredActions);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.SessionRequiredActionResponse>("required_actions", RequiredActions);
             writer.WriteIntValue("runs_completed", RunsCompleted);
             writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.RetrieveSession200ResponseStatus>("status", Status);
             writer.WriteStringValue("title", Title);

@@ -56,8 +56,8 @@ namespace Soenneker.Notion.OpenApiClient.Models
         private List<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItem> _explicitNullValueResults = default!;
 #endif
         /// <summary>Always `agent`</summary>
-        public global::Soenneker.Notion.OpenApiClient.Models.AgentType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.AgentType? _explicitNullValueType = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseType? _explicitNullValueType = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -80,7 +80,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
                 { "next_cursor", n => { NextCursor = n.GetStringValue(); } },
                 { "object", n => { Object = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseObject>(); } },
                 { "results", n => { Results = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItem>(global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItem.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "type", n => { Type = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.AgentType>(); } },
+                { "type", n => { Type = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseType>(); } },
             };
         }
         /// <summary>
@@ -94,7 +94,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
             writer.WriteStringValue("next_cursor", NextCursor);
             writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseObject>("object", Object);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItem>("results", Results);
-            writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.AgentType>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseType>("type", Type);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

@@ -25,15 +25,15 @@ namespace Soenneker.Notion.OpenApiClient.Models
             else if (parseNode.GetChildNode("other_meeting_note_ids") is { } nullNodeOtherMeetingNoteIds && nullNodeOtherMeetingNoteIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OtherMeetingNoteIds = null;
         }
 
-        /// <summary>The full-page meeting note, as a meeting_notes block.</summary>
+        /// <summary>The meeting_note property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Notion.OpenApiClient.Models.UpdateMeetingNotePage200ResponseMeetingNote? MeetingNote { get => _explicitNullValueMeetingNote; set { _explicitNullValueMeetingNote = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("meeting_note"); else _explicitNullProperties?.Remove("meeting_note"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.UpdateMeetingNotePage200ResponseMeetingNote? _explicitNullValueMeetingNote = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.MeetingNoteResultResponse? MeetingNote { get => _explicitNullValueMeetingNote; set { _explicitNullValueMeetingNote = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("meeting_note"); else _explicitNullProperties?.Remove("meeting_note"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.MeetingNoteResultResponse? _explicitNullValueMeetingNote = default!;
 #nullable restore
 #else
-        public global::Soenneker.Notion.OpenApiClient.Models.UpdateMeetingNotePage200ResponseMeetingNote MeetingNote { get => _explicitNullValueMeetingNote; set { _explicitNullValueMeetingNote = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("meeting_note"); else _explicitNullProperties?.Remove("meeting_note"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.UpdateMeetingNotePage200ResponseMeetingNote _explicitNullValueMeetingNote = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.MeetingNoteResultResponse MeetingNote { get => _explicitNullValueMeetingNote; set { _explicitNullValueMeetingNote = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("meeting_note"); else _explicitNullProperties?.Remove("meeting_note"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.MeetingNoteResultResponse _explicitNullValueMeetingNote = default!;
 #endif
         /// <summary>Always &quot;meeting_note_page_result&quot;.</summary>
         public global::Soenneker.Notion.OpenApiClient.Models.UpdateMeetingNotePage200ResponseObject? Object { get => _explicitNullValueObject; set { _explicitNullValueObject = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("object"); else _explicitNullProperties?.Remove("object"); } }
@@ -66,7 +66,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "meeting_note", n => { MeetingNote = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.UpdateMeetingNotePage200ResponseMeetingNote>(global::Soenneker.Notion.OpenApiClient.Models.UpdateMeetingNotePage200ResponseMeetingNote.CreateFromDiscriminatorValue); } },
+                { "meeting_note", n => { MeetingNote = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.MeetingNoteResultResponse>(global::Soenneker.Notion.OpenApiClient.Models.MeetingNoteResultResponse.CreateFromDiscriminatorValue); } },
                 { "object", n => { Object = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.UpdateMeetingNotePage200ResponseObject>(); } },
                 { "other_meeting_note_ids", n => { OtherMeetingNoteIds = n.GetCollectionOfPrimitiveValues<Guid?>()?.AsList(); } },
             };
@@ -78,7 +78,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.UpdateMeetingNotePage200ResponseMeetingNote>("meeting_note", MeetingNote);
+            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.MeetingNoteResultResponse>("meeting_note", MeetingNote);
             writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.UpdateMeetingNotePage200ResponseObject>("object", Object);
             writer.WriteCollectionOfPrimitiveValues<Guid?>("other_meeting_note_ids", OtherMeetingNoteIds);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

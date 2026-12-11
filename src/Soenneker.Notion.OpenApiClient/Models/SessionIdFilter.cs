@@ -23,7 +23,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
             else if (parseNode.GetChildNode("string") is { } nullNodeString && nullNodeString.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) String = null;
         }
 
-        /// <summary>Filter sessions by id.</summary>
+        /// <summary>The property property</summary>
         public global::Soenneker.Notion.OpenApiClient.Models.IdProperty? Property { get => _explicitNullValueProperty; set { _explicitNullValueProperty = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("property"); else _explicitNullProperties?.Remove("property"); } }
         private global::Soenneker.Notion.OpenApiClient.Models.IdProperty? _explicitNullValueProperty = default!;
         /// <summary>An exact string comparison.</summary>

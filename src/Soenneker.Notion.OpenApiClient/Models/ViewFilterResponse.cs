@@ -33,22 +33,22 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <summary>Filters combined with AND logic.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3AndItem>? And { get => _explicitNullValueAnd; set { _explicitNullValueAnd = value; AdditionalData?.Remove("and"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("and"); else _explicitNullProperties?.Remove("and"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3AndItem>? _explicitNullValueAnd = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse>? And { get => _explicitNullValueAnd; set { _explicitNullValueAnd = value; AdditionalData?.Remove("and"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("and"); else _explicitNullProperties?.Remove("and"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse>? _explicitNullValueAnd = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3AndItem> And { get => _explicitNullValueAnd; set { _explicitNullValueAnd = value; AdditionalData?.Remove("and"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("and"); else _explicitNullProperties?.Remove("and"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3AndItem> _explicitNullValueAnd = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse> And { get => _explicitNullValueAnd; set { _explicitNullValueAnd = value; AdditionalData?.Remove("and"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("and"); else _explicitNullProperties?.Remove("and"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse> _explicitNullValueAnd = default!;
 #endif
         /// <summary>Filters combined with OR logic.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3OrItem>? Or { get => _explicitNullValueOr; set { _explicitNullValueOr = value; AdditionalData?.Remove("or"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("or"); else _explicitNullProperties?.Remove("or"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3OrItem>? _explicitNullValueOr = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse>? Or { get => _explicitNullValueOr; set { _explicitNullValueOr = value; AdditionalData?.Remove("or"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("or"); else _explicitNullProperties?.Remove("or"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse>? _explicitNullValueOr = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3OrItem> Or { get => _explicitNullValueOr; set { _explicitNullValueOr = value; AdditionalData?.Remove("or"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("or"); else _explicitNullProperties?.Remove("or"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3OrItem> _explicitNullValueOr = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse> Or { get => _explicitNullValueOr; set { _explicitNullValueOr = value; AdditionalData?.Remove("or"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("or"); else _explicitNullProperties?.Remove("or"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse> _explicitNullValueOr = default!;
 #endif
         /// <summary>The name or ID of the property to filter on.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -61,8 +61,8 @@ namespace Soenneker.Notion.OpenApiClient.Models
         private string _explicitNullValueProperty = default!;
 #endif
         /// <summary>The timestamp to filter on.</summary>
-        public global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf2Timestamp? Timestamp { get => _explicitNullValueTimestamp; set { _explicitNullValueTimestamp = value; AdditionalData?.Remove("timestamp"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timestamp"); else _explicitNullProperties?.Remove("timestamp"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf2Timestamp? _explicitNullValueTimestamp = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.ViewTimestampFilterResponseTimestamp? Timestamp { get => _explicitNullValueTimestamp; set { _explicitNullValueTimestamp = value; AdditionalData?.Remove("timestamp"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timestamp"); else _explicitNullProperties?.Remove("timestamp"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.ViewTimestampFilterResponseTimestamp? _explicitNullValueTimestamp = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponse"/> and sets the default values.
         /// </summary>
@@ -88,10 +88,10 @@ namespace Soenneker.Notion.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(4)
             {
-                { "and", n => { And = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3AndItem>(global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3AndItem.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "or", n => { Or = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3OrItem>(global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3OrItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "and", n => { And = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse>(global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "or", n => { Or = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse>(global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "property", n => { Property = n.GetStringValue(); } },
-                { "timestamp", n => { var parsed = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf2Timestamp>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTimestamp = default; _explicitNullProperties?.Remove("timestamp"); AdditionalData["timestamp"] = unknown; } else { Timestamp = parsed; AdditionalData.Remove("timestamp"); } } },
+                { "timestamp", n => { var parsed = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.ViewTimestampFilterResponseTimestamp>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTimestamp = default; _explicitNullProperties?.Remove("timestamp"); AdditionalData["timestamp"] = unknown; } else { Timestamp = parsed; AdditionalData.Remove("timestamp"); } } },
             };
         }
         /// <summary>
@@ -101,10 +101,10 @@ namespace Soenneker.Notion.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3AndItem>("and", And);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf3OrItem>("or", Or);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse>("and", And);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.ViewNestedFilterResponse>("or", Or);
             writer.WriteStringValue("property", Property);
-            writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.ViewFilterResponseOneOf2Timestamp>("timestamp", Timestamp);
+            writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.ViewTimestampFilterResponseTimestamp>("timestamp", Timestamp);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

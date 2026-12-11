@@ -59,22 +59,22 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <summary>The agent_version property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1AgentVersion? AgentVersion { get => _explicitNullValueAgentVersion; set { _explicitNullValueAgentVersion = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_version"); else _explicitNullProperties?.Remove("agent_version"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1AgentVersion? _explicitNullValueAgentVersion = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.AgentObjectResponseAgentVersion? AgentVersion { get => _explicitNullValueAgentVersion; set { _explicitNullValueAgentVersion = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_version"); else _explicitNullProperties?.Remove("agent_version"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.AgentObjectResponseAgentVersion? _explicitNullValueAgentVersion = default!;
 #nullable restore
 #else
-        public global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1AgentVersion AgentVersion { get => _explicitNullValueAgentVersion; set { _explicitNullValueAgentVersion = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_version"); else _explicitNullProperties?.Remove("agent_version"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1AgentVersion _explicitNullValueAgentVersion = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.AgentObjectResponseAgentVersion AgentVersion { get => _explicitNullValueAgentVersion; set { _explicitNullValueAgentVersion = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("agent_version"); else _explicitNullProperties?.Remove("agent_version"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.AgentObjectResponseAgentVersion _explicitNullValueAgentVersion = default!;
 #endif
         /// <summary>Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1ConnectionsItem>? Connections { get => _explicitNullValueConnections; set { _explicitNullValueConnections = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connections"); else _explicitNullProperties?.Remove("connections"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1ConnectionsItem>? _explicitNullValueConnections = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.AgentConnectionResponse>? Connections { get => _explicitNullValueConnections; set { _explicitNullValueConnections = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connections"); else _explicitNullProperties?.Remove("connections"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.AgentConnectionResponse>? _explicitNullValueConnections = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1ConnectionsItem> Connections { get => _explicitNullValueConnections; set { _explicitNullValueConnections = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connections"); else _explicitNullProperties?.Remove("connections"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1ConnectionsItem> _explicitNullValueConnections = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.AgentConnectionResponse> Connections { get => _explicitNullValueConnections; set { _explicitNullValueConnections = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connections"); else _explicitNullProperties?.Remove("connections"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.AgentConnectionResponse> _explicitNullValueConnections = default!;
 #endif
         /// <summary>The created_by property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -105,12 +105,12 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <summary>The icon property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Icon? Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Icon? _explicitNullValueIcon = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.AgentIconResponse? Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.AgentIconResponse? _explicitNullValueIcon = default!;
 #nullable restore
 #else
-        public global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Icon Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Icon _explicitNullValueIcon = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.AgentIconResponse Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.AgentIconResponse _explicitNullValueIcon = default!;
 #endif
         /// <summary>The id property</summary>
         public Guid? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
@@ -141,15 +141,15 @@ namespace Soenneker.Notion.OpenApiClient.Models
         public global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1LastRunAt LastRunAt { get => _explicitNullValueLastRunAt; set { _explicitNullValueLastRunAt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("last_run_at"); else _explicitNullProperties?.Remove("last_run_at"); } }
         private global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1LastRunAt _explicitNullValueLastRunAt = default!;
 #endif
-        /// <summary>The model selection: automatic, or pinned to a public model ID.</summary>
+        /// <summary>The model property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Model? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Model? _explicitNullValueModel = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.AgentModelResponse? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.AgentModelResponse? _explicitNullValueModel = default!;
 #nullable restore
 #else
-        public global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Model Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
-        private global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Model _explicitNullValueModel = default!;
+        public global::Soenneker.Notion.OpenApiClient.Models.AgentModelResponse Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
+        private global::Soenneker.Notion.OpenApiClient.Models.AgentModelResponse _explicitNullValueModel = default!;
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -180,12 +180,12 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <summary>The agent&apos;s configured triggers, each with a machine type, an enabled flag, and a structured recurrence schedule when applicable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1TriggersItem>? Triggers { get => _explicitNullValueTriggers; set { _explicitNullValueTriggers = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("triggers"); else _explicitNullProperties?.Remove("triggers"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1TriggersItem>? _explicitNullValueTriggers = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.AgentTriggerResponse>? Triggers { get => _explicitNullValueTriggers; set { _explicitNullValueTriggers = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("triggers"); else _explicitNullProperties?.Remove("triggers"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.AgentTriggerResponse>? _explicitNullValueTriggers = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1TriggersItem> Triggers { get => _explicitNullValueTriggers; set { _explicitNullValueTriggers = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("triggers"); else _explicitNullProperties?.Remove("triggers"); } }
-        private List<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1TriggersItem> _explicitNullValueTriggers = default!;
+        public List<global::Soenneker.Notion.OpenApiClient.Models.AgentTriggerResponse> Triggers { get => _explicitNullValueTriggers; set { _explicitNullValueTriggers = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("triggers"); else _explicitNullProperties?.Remove("triggers"); } }
+        private List<global::Soenneker.Notion.OpenApiClient.Models.AgentTriggerResponse> _explicitNullValueTriggers = default!;
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -205,24 +205,24 @@ namespace Soenneker.Notion.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "agent_version", n => { AgentVersion = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1AgentVersion>(global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1AgentVersion.CreateFromDiscriminatorValue); } },
-                { "connections", n => { Connections = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1ConnectionsItem>(global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1ConnectionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "agent_version", n => { AgentVersion = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.AgentObjectResponseAgentVersion>(global::Soenneker.Notion.OpenApiClient.Models.AgentObjectResponseAgentVersion.CreateFromDiscriminatorValue); } },
+                { "connections", n => { Connections = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.AgentConnectionResponse>(global::Soenneker.Notion.OpenApiClient.Models.AgentConnectionResponse.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "created_by", n => { CreatedBy = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1CreatedBy>(global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1CreatedBy.CreateFromDiscriminatorValue); } },
                 { "created_time", n => { CreatedTime = n.GetDateTimeOffsetValue(); } },
                 { "credit_limit", n => { CreditLimit = n.GetIntValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
-                { "icon", n => { Icon = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Icon>(global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Icon.CreateFromDiscriminatorValue); } },
+                { "icon", n => { Icon = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.AgentIconResponse>(global::Soenneker.Notion.OpenApiClient.Models.AgentIconResponse.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "instructions", n => { Instructions = n.GetStringValue(); } },
                 { "instructions_page_id", n => { InstructionsPageId = n.GetGuidValue(); } },
                 { "last_edited_time", n => { LastEditedTime = n.GetDateTimeOffsetValue(); } },
                 { "last_run_at", n => { LastRunAt = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1LastRunAt>(global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1LastRunAt.CreateFromDiscriminatorValue); } },
-                { "model", n => { Model = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Model>(global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Model.CreateFromDiscriminatorValue); } },
+                { "model", n => { Model = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.AgentModelResponse>(global::Soenneker.Notion.OpenApiClient.Models.AgentModelResponse.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "object", n => { Object = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Object>(); } },
                 { "pause_reason", n => { PauseReason = n.GetObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1PauseReason>(global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1PauseReason.CreateFromDiscriminatorValue); } },
                 { "status", n => { Status = n.GetEnumValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Status>(); } },
-                { "triggers", n => { Triggers = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1TriggersItem>(global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1TriggersItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "triggers", n => { Triggers = n.GetCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.AgentTriggerResponse>(global::Soenneker.Notion.OpenApiClient.Models.AgentTriggerResponse.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -233,24 +233,24 @@ namespace Soenneker.Notion.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1AgentVersion>("agent_version", AgentVersion);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1ConnectionsItem>("connections", Connections);
+            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.AgentObjectResponseAgentVersion>("agent_version", AgentVersion);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.AgentConnectionResponse>("connections", Connections);
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1CreatedBy>("created_by", CreatedBy);
             writer.WriteDateTimeOffsetValue("created_time", CreatedTime);
             writer.WriteIntValue("credit_limit", CreditLimit);
             writer.WriteStringValue("description", Description);
-            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Icon>("icon", Icon);
+            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.AgentIconResponse>("icon", Icon);
             writer.WriteGuidValue("id", Id);
             writer.WriteStringValue("instructions", Instructions);
             writer.WriteGuidValue("instructions_page_id", InstructionsPageId);
             writer.WriteDateTimeOffsetValue("last_edited_time", LastEditedTime);
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1LastRunAt>("last_run_at", LastRunAt);
-            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Model>("model", Model);
+            writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.AgentModelResponse>("model", Model);
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Object>("object", Object);
             writer.WriteObjectValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1PauseReason>("pause_reason", PauseReason);
             writer.WriteEnumValue<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1Status>("status", Status);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.QueryAgents200ResponseResultsItemOneOf1TriggersItem>("triggers", Triggers);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Notion.OpenApiClient.Models.AgentTriggerResponse>("triggers", Triggers);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }
