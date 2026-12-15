@@ -18438,6 +18438,10 @@
 							"$ref": "#/components/schemas/relationItemPropertyValueResponse"
 						},
 						"maxItems": 100
+					},
+					"has_more": {
+						"type": "boolean",
+						"description": "Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements."
 					}
 				},
 				"additionalProperties": false,
