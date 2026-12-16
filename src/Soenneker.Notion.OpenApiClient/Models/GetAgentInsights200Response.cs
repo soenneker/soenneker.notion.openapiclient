@@ -94,7 +94,7 @@ namespace Soenneker.Notion.OpenApiClient.Models
         /// <summary>One of: `active`, `disabled`, `deleted`</summary>
         public global::Soenneker.Notion.OpenApiClient.Models.GetAgentInsights200ResponseStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Notion.OpenApiClient.Models.GetAgentInsights200ResponseStatus? _explicitNullValueStatus = default!;
-        /// <summary>Premium AI credits consumed by this agent within the window. Values of 1 or more are whole credits, and values below 1 have at most two significant figures. Both round down.</summary>
+        /// <summary>Premium AI credits used by this agent. Without a window, this is the current billing period&apos;s usage, or the last 30 days if the workspace has no billing period. With a window, it&apos;s the total usage of each Custom Agent session last active in the window, matching the agent&apos;s Insights tab. Values of 1 or more are whole credits, and values below 1 have at most two significant figures. Both round down.</summary>
         public double? TotalCreditsUsed { get => _explicitNullValueTotalCreditsUsed; set { _explicitNullValueTotalCreditsUsed = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_credits_used"); else _explicitNullProperties?.Remove("total_credits_used"); } }
         private double? _explicitNullValueTotalCreditsUsed = default!;
         /// <summary>
