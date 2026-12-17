@@ -2,7 +2,7 @@
   "descriptionHash": "86ABB040DFBF63D623A4BB71307CBDBF48FBE1E5D2DA05E45050CB0D7000FB5D8EB0E5CF1484001BB0A8F4E0733951F83619A5C138B9D01CEA6FB8C4F35A6237",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "NotionOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Notion.OpenApiClient",
